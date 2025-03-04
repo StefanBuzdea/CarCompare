@@ -1,0 +1,521 @@
+/* Homepage styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FAFAFA;
+    color: #0B409C;
+    font-size: 16px;
+    overflow-x: hidden
+}
+
+.homepage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1vh 1vw;
+    background-color: #005691;
+    color: #FAFAFA;
+    position: relative;
+    /* Permite poziționarea absolută pentru search-container */
+}
+
+.logo-image {
+    width: 6vw;
+    margin-left: 1vw;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+
+.search-container {
+    /* top: 4.5%; 
+    left: 50%; 
+    transform: translate(-50%, -50%);
+    width: 50%; 
+    text-align: center; */
+
+    /* flex-grow: 1;
+    margin: 0 1rem;
+    text-align: center; */
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 1.1vh;
+    border: none;
+    border-radius: 0.3rem;
+    font-size: 1vw;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 1vw;
+    margin-right: 1vw;
+}
+
+.auth-btn {
+    background-color: #FAFAFA;
+    color: #005691;
+    padding: 1vh 1vw;
+    border: none;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    font-size: 0.9vw;
+    font-weight: bold;
+}
+
+.auth-btn:hover {
+    background-color: #E8F1F5;
+}
+
+/* Filters under Search Bar */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+    width: 60%;
+    margin: 3vh auto;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.filter-group label {
+    font-size: 0.9vw;
+    font-weight: bold;
+    margin-bottom: 0.5vh;
+    color: #005691;
+}
+
+.filter-group select {
+    padding: 0.4vw;
+    font-size: 0.8vw;
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.filter-group select:hover {
+    border-color: #005691;
+    box-shadow: 0 0 0.3rem rgba(0, 86, 145, 0.5);
+}
+
+/* Main content */
+.homepage-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3vh;
+}
+
+/* Feature container */
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+    flex-wrap: wrap;
+    margin-top: 3vh;
+}
+
+/* Feature Boxes */
+.feature-box {
+    width: 30%;
+    height: auto;
+    aspect-ratio: 0.9;
+    text-align: center;
+    padding: 1.3vw;
+    border: 2px solid #005691;
+    border-radius: 0.7rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    /* Fundal alb semi-transparent */
+    box-shadow: 0 0.2rem 0.7rem rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background image styling */
+.feature-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    /* Transparența imaginii */
+    z-index: -1;
+    /* Imaginea rămâne în fundal */
+}
+
+.feature-box.compare {
+    background-color: rgba(0, 86, 145, 0.1);
+    /* Ușor albastru pentru diferențiere */
+}
+
+.feature-box.compare::before {
+    background-image: url('../../images/comparecars.png');
+    /* Adaugă imaginea pentru "Compare Cars" */
+}
+
+.feature-box.search {
+    background-color: rgba(0, 145, 255, 0.1);
+    /* Ușor albastru mai deschis */
+}
+
+.feature-box.search::before {
+    background-image: url('../../images/searchcar.jpg');
+    /* Adaugă imaginea pentru "Find Car by Image" */
+}
+
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.feature-box h2 {
+    font-size: 1.5vw;
+    color: #005691;
+    margin-bottom: 0.7vh;
+}
+
+.feature-box p {
+    font-size: 1vw;
+    margin-bottom: 1.3vh;
+    color: #333;
+    z-index: 1;
+}
+
+/* Buttons inside feature boxes */
+.compare-btn,
+.findByImage-btn {
+    padding: 2vh 1.8vw;
+    font-size: 1vw;
+    font-weight: bold;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    z-index: 1;
+    position: absolute;
+    /* Poziționare în partea de jos */
+    bottom: 3vh;
+    /* Spațiu de jos */
+    left: 50%;
+    /* Centrăm butonul */
+    transform: translateX(-50%);
+    /* Ajustăm centrul */
+}
+
+.compare-btn {
+    background-color: #005691;
+    color: #FAFAFA;
+}
+
+.findByImage-btn {
+    background-color: #FAFAFA;
+    color: #005691;
+    border: 2px solid #005691;
+}
+
+.compare-btn:hover {
+    background-color: #004A7C;
+}
+
+.findByImage-btn:hover {
+    background-color: #E8F1F5;
+}
+
+
+/* Laptop and Small Desktop (1024px to 1366px) */
+@media (min-width: 1024px) and (max-width: 1366px) {
+
+    /* Header */
+    .header {
+        width: 100%;
+        padding: 1.2vh 1vw;
+    }
+
+    .logo-image {
+        width: 6vw;
+        margin-left: 1vw;
+    }
+
+    .search-container {
+        max-width: 600px;
+    }
+
+    .search-bar {
+        width: 100%;
+        padding: 1.2vh;
+        font-size: 1.2vw;
+    }
+
+    .auth-buttons {
+        gap: 1vw;
+        margin-right: 1vw;
+    }
+
+    .auth-btn {
+        padding: 1.2vh 1vw;
+        font-size: 1vw;
+    }
+
+    /* Filters under Search Bar */
+    .filters {
+        gap: 1.2vw;
+        width: 60%;
+        margin: 4vh auto;
+    }
+
+    .filter-group label {
+        font-size: 1vw;
+        margin-bottom: 1vh;
+    }
+
+    .filter-group select {
+        padding: 0.6vw;
+        font-size: 0.9vw;
+    }
+
+    /* Main content */
+    .homepage-main {
+        margin-top: 3vh;
+    }
+
+    /* Feature container */
+    .feature-container {
+        gap: 3vw;
+        margin-top: 4vh;
+    }
+
+    /* Feature Boxes */
+    .feature-box {
+        width: 30%;
+        height: auto;
+        aspect-ratio: 0.9;
+        padding: 1.3vw;
+    }
+
+    .feature-box h2 {
+        font-size: 1.7vw;
+        margin-bottom: 0.7vh;
+    }
+
+    .feature-box p {
+        font-size: 1.2vw;
+        margin-bottom: 1.3vh;
+    }
+
+    /* Buttons inside feature boxes */
+    .compare-btn,
+    .findByImage-btn {
+        padding: 2.2vh 2vw;
+        font-size: 1.2vw;
+        bottom: 3.4vh;
+        /* Spațiu de jos */
+    }
+}
+
+/* Tablet (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    /* Header */
+    .header {
+        width: 100%;
+        padding: 1.6vh 1.2vw;
+    }
+
+    .logo-image {
+        width: 8vw;
+        margin-left: 1.4vw;
+    }
+
+    .search-container {
+        max-width: 700px; /* Limitați lățimea maximă */        
+        text-align: center;
+    }
+
+    .search-bar {
+        width: 100%;
+        padding: 1.6vh;
+        font-size: 1.4vw;
+    }
+
+    .auth-buttons {
+        gap: 1vw;
+        margin-right: 1.4vw;
+    }
+
+    .auth-btn {
+        padding: 1.6vh 1.2vw;
+        font-size: 1.3vw;
+    }
+
+    /* Filters under Search Bar */
+    .filters {
+        gap: 1.4vw;
+        width: 70%;
+        margin: 5vh auto;
+    }
+
+    .filter-group label {
+        font-size: 1.3vw;
+        margin-bottom: 1.4vh;
+    }
+
+    .filter-group select {
+        padding: 0.8vw;
+        font-size: 1.2vw;
+    }
+
+    /* Main content */
+    .homepage-main {
+        margin-top: 3vh;
+    }
+
+    /* Feature container */
+    .feature-container {
+        gap: 4vw;
+        margin-top: 4vh;
+    }
+
+    /* Feature Boxes */
+    .feature-box {
+        width: 32%;
+        height: auto;
+        aspect-ratio: 0.9;
+        padding: 1.5vw;
+    }
+
+    .feature-box h2 {
+        font-size: 1.9vw;
+        margin-bottom: 0.7vh;
+    }
+
+    .feature-box p {
+        font-size: 1.4vw;
+        margin-bottom: 1.3vh;
+    }
+
+    /* Buttons inside feature boxes */
+    .compare-btn,
+    .findByImage-btn {
+        padding: 2.4vh 2.2vw;
+        font-size: 1.4vw;
+        bottom: 3.6vh;
+        /* Spațiu de jos */
+    }
+}
+
+/* Mobile (max-width: 767px) */
+@media (max-width: 767px) {
+
+    /* Header */
+    .header {
+        width: 100%;
+        padding: 1.6vh 1.2vw;
+    }
+
+    .logo-image {
+        width: 14vw;
+        margin-left: 1.8vw;
+    }
+
+    .search-container {
+        max-width: 200px; /* Limitați lățimea maximă */        
+        text-align: center;
+    }
+
+    .search-bar {
+        width: 60%;
+        padding: 1.4vh;
+        font-size: 3vw;
+    }
+
+    .auth-buttons {
+        gap: 1.6vw;
+        margin-right: 1.8vw;
+    }
+
+    .auth-btn {
+        padding: 1.4vh 1.6vw;
+        font-size: 2.8vw;
+    }
+
+    /* Filters under Search Bar */
+    .filters {
+        gap: 3vw;
+        width: 80%;
+        margin: 5vh auto;
+    }
+
+    .filter-group label {
+        font-size: 2.8vw;
+        margin-bottom: 1.4vh;
+    }
+
+    .filter-group select {
+        padding: 1vw;
+        font-size: 2.6vw;
+    }
+
+    /* Main content */
+    .homepage-main {
+        margin-top: 3vh;
+        margin-bottom: 16vh;
+    }
+
+    /* Feature container */
+    .feature-container {
+        gap: 4vw;
+        margin-top: 4vh;
+    }
+
+    /* Feature Boxes */
+    .feature-box {
+        width: 60%;
+        height: auto;
+        aspect-ratio: 0.9;
+        padding: 3vw;
+    }
+
+    .feature-box h2 {
+        font-size: 4vw;
+        margin-bottom: 2vh;
+    }
+
+    .feature-box p {
+        font-size: 3vw;
+        margin-bottom: 1.3vh;
+    }
+
+    /* Buttons inside feature boxes */
+    .compare-btn,
+    .findByImage-btn {
+        padding: 2.6vh 3vw;
+        font-size: 2.8vw;
+        bottom: 4vh;
+        /* Spațiu de jos */
+    }
+}

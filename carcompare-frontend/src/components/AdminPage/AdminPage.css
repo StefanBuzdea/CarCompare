@@ -1,0 +1,222 @@
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #E8F1F5;
+}
+
+.admin-logo {
+    width: 10vw;
+    height: auto;
+    margin-top: 5vh;
+    margin-bottom: 5vh;
+}
+
+.admin-container {
+    width: 90%;
+    max-width: 28vw;
+    background-color: #FFFFFF;
+    padding: 2vw;
+    border-radius: 1vw;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: box-shadow 0.4s ease-in-out;
+    margin-top: 6vh;
+}
+
+.admin-container:hover {
+    box-shadow: 0 0 14px rgba(0, 86, 145, 0.8);
+}
+
+.admin-container h1 {
+    font-size: 2vw;
+    color: #005691;
+    margin-bottom: 6vh;
+    margin-top: 1vh;
+}
+
+.ap-admin-buttons {
+    display: flex;
+    justify-content: space-around;
+}
+
+.ap-admin-btn {
+    width: 40%;
+    padding: 1.2vh;
+    font-size: 1.2vw;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #005691;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 1vh;
+}
+
+.ap-admin-btn:hover {
+    background-color: #004A7C;
+}
+
+/* Popup Styles */
+.ap-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ap-image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 1vh;
+}
+
+.ap-image-container {
+    position: relative;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+}
+
+.ap-preview-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.ap-remove-img-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ap-popup-content {
+    background: white;
+    padding: 2vw;
+    border-radius: 1vw;
+    width: 50vw;
+    max-height: 60vh; /* Limitează înălțimea popup-ului */
+    overflow-y: auto; /* Activează scrollbar-ul */
+    text-align: center;
+}
+
+/* Ascunde scrollbar-ul pe Webkit (Chrome, Edge, Safari) */
+.ap-popup-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ap-popup-content::-webkit-scrollbar-thumb {
+    background: rgba(0, 86, 145, 0.7);
+    border-radius: 4px;
+}
+
+.ap-popup-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.ap-popup-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2vh;
+}
+
+.ap-close-btn {
+    width: 20%;
+    margin-top: 1vh;
+    padding: 1vh 2vh;
+    font-size: 1vw;
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.ap-close-btn:hover {
+    background-color: #c9302c;
+}
+
+@media (min-width: 1024px) and (max-width: 1366px) {
+    .ap-admin-btn {
+        padding: 1.2vh;
+        font-size: 1.4vw;
+        border-radius: 5px;
+        margin-bottom: 1vh;
+    }
+    .ap-preview-img {
+        width: 70px;
+        height: 70px;
+    }
+    .ap-popup-content {
+        border-radius: 0.6vw;
+    }
+    .ap-close-btn {
+        font-size: 1.3vw;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .admin-container {
+        max-width: 40vw;
+    }
+    .ap-admin-btn {
+        font-size: 1.8vw;
+    }
+    .ap-preview-img {
+        width: 65px;
+        height: 65px;
+    }
+    .ap-popup-content {
+        border-radius: 0.4vw;
+    }
+    .ap-close-btn {
+        font-size: 1.6vw;
+    }
+    .admin-container h1 {
+        font-size: 2.4vw;
+        margin-bottom: 5vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        max-width: 50vw;
+    }
+    .ap-admin-btn {
+        font-size: 2.4vw;
+    }
+    .ap-preview-img {
+        width: 60px;
+        height: 60px;
+    }
+    .ap-popup-content {
+        border-radius: 0.4vw;
+    }
+    .ap-close-btn {
+        font-size: 2.2vw;
+    }
+    .admin-container h1 {
+        font-size: 3.4vw;
+        margin-bottom: 5vh;
+    }
+}

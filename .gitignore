@@ -1,0 +1,38 @@
+*.pyc
+*.pyd
+*/venv
+/carcompare-backend/Calculate_Medium_Width_and_Height/venv
+/carcompare-backend/import_CSV_in_mySQL/venv
+
+# Node modules
+node_modules/
+
+# Build output (creat de comanda "npm run build")
+build/
+dist/
+
+# Logs
+*.log
+
+# Fisiere coverage generate la teste
+coverage/
+
+# Fisiere cache create de diverse unelte
+.cache/
+
+# Environment (variabile secrete, chei API, etc.)
+.env
+.env.*  
+
+# Fișiere / foldere sistem de operare
+.DS_Store
+Thumbs.db
+
+# Folder local de IDE (ex: VSCode)
+.vscode/
+.idea/
+
+# Configurații Yarn / npm
+.yarn/
+.pnp.*
+package-lock.json.*

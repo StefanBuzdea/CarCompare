@@ -1,0 +1,107 @@
+/* Search Cars Page Styling */
+.sc-search-cars-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FAFAFA;
+    overflow-x: hidden;
+}
+
+
+/* Main Content */
+.sc-search-cars-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+}
+
+.sc-car-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    width: 80%;
+    margin-bottom: 2vh;
+    background-color: #fff;
+    border-radius: 0.4rem;
+    box-shadow: 0 0.2rem 0.7rem rgba(0, 0, 0, 0.1);
+    padding: 1vw;
+}
+
+.sc-car-card:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2); /* Umbră mai pronunțată la hover */
+}
+
+.sc-car-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    margin-right: 2vw;
+}
+
+.sc-car-info {
+    flex: 1;
+}
+
+.sc-car-info h2 {
+    font-size: 1.5vw;
+    color: #005691;
+    margin-bottom: 1vh;
+}
+
+.sc-car-info ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sc-car-info ul li {
+    font-size: 1vw;
+    margin-bottom: 0.5vh;
+}
+
+.sc-car-card:active .sc-car-info h2,
+.sc-car-card:active .sc-car-info ul li {
+    filter: brightness(50%); /* Întunecă culorile textului */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .sc-car-info h2 {
+        font-size: 2vw;
+        margin-bottom: 1vh;
+    }
+    
+    .sc-car-info ul li {
+        font-size: 1.4vw;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+    .sc-car-card {
+        flex-direction: column;
+        align-items: flex-start;
+        align-items: center;
+        text-align: center;
+    }
+
+    .sc-car-image {
+        width: 100%;
+        height: auto;
+        margin-right: 0;
+        margin-bottom: 2vh;
+    }
+
+    .sc-car-info h2 {
+        font-size: 4vw;
+    }
+
+    .sc-car-info ul li {
+        font-size: 3vw;
+    }
+}

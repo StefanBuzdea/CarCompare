@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FAFAFA;
+    color: #0B409C;
+    font-size: 16px;
+    overflow-x: hidden
+}
+
+.findcarbyimage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fc-upload-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.fc-upload-btn,
+.fc-find-btn {
+    background-color: #005691;
+    color: #FAFAFA;
+    padding: 1vh 2vw;
+    border: none;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: inline-block;
+    text-align: center;
+    margin-top: 4vh;
+}
+
+.fc-upload-btn:hover,
+.fc-find-btn:hover {
+    background-color: #004A7C;
+}
+
+.fc-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 20vh;
+    text-align: center;
+}
+
+.fc-description {
+    font-size: 1.2rem;
+    margin-top: 4vh;
+    text-align: center;
+}
+
+.fc-car-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20vh;
+}
+
+.fc-car-image {
+    width: 70%;
+    border-radius: 0.7rem;
+    box-shadow: 0 0 0.2rem rgba(0, 0, 0, 0.2);
+}
+
+.fc-car-info {
+    margin-top: 2vh;
+    text-align: center;
+}
+
+.fc-car-info p {
+    font-size: 1.2rem;
+    margin: 1vh 0;
+}
+
+.fc-empty-section {
+    height: 50vh;
+    /* Temporarily empty, expands with results */
+}
