@@ -11,6 +11,7 @@ import SearchCars from './components/SearchCars/SearchCars';
 import ComparePage from './components/ComparePage/ComparePage';
 import FindCarByImage from './components/FindCarByImage/FindCarByImage';
 import AdminPage from './components/AdminPage/AdminPage';
+import FinishedCompare from './components/FinishedCompare/FinishedCompare';
 
 const App = () => {
     return (
@@ -27,6 +28,7 @@ const App = () => {
                 <Route path="/comparecars" element={<ComparePage />} />
                 <Route path="/findcarbyimage" element={<FindCarByImage />} />
                 <Route path="/adminpage" element={<AdminPage />} />
+                <Route path="/finishedcompare" element={<FinishedCompare />} />
 
             </Routes>
         </Router>

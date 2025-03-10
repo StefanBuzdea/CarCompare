@@ -1,17 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './ComparePage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const ComparePage = () => {
-    const [showPopup, setShowPopup] = useState(false);
-
-    const handleCompareClick = () => {
-        setShowPopup(true);
-    };
-
-    const handleClosePopup = () => {
-        setShowPopup(false);
-    };
 
     return (
         <div className="compare-page">
@@ -92,16 +83,8 @@ const ComparePage = () => {
                 </div>
 
                 {/* Butonul Compare */}
-                <button className="cmp-compare2-btn" onClick={handleCompareClick}>Compare</button>
+                <button className="cmp-compare2-btn" onClick={() => window.location.href = '/FinishedCompare'}>Compare</button>
 
-                {/* Popout */}
-                {showPopup && (
-                    <div className="cmp-popout">
-                        <div className="cmp-popout-content">
-                            <button className="cmp-close-btn" onClick={handleClosePopup}>×</button>
-                        </div>
-                    </div>
-                )}
             </main>
 
         </div>

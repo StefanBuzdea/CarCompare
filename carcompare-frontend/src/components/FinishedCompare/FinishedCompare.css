@@ -1,0 +1,211 @@
+.finished-compare-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Main Content */
+.fin-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3vh;
+    width: 90%;
+}
+
+/* Image Comparison */
+.fin-image-comparison {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 4vh;
+    gap: 2vw;
+}
+
+.fin-car-box {
+    text-align: center;
+}
+
+/* Imagini cu efect de hover */
+.fin-car-image {
+    width: 350px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.fin-car-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+}
+
+/* Titlu cu efect de hover și cursor pointer */
+.fin-car-title {
+    font-size: 1.4vw;
+    color: #005691;
+    margin-top: 1vh;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out;
+}
+
+.fin-car-title:hover {
+    color: #003c64;
+}
+
+.fin-car-box h3 {
+    font-size: 1.4vw;
+    color: #005691;
+    margin-top: 1vh;
+}
+
+
+/* User Review Section */
+.fin-user-review {
+    text-align: center;
+    margin-top: 5vh;
+    width: 80%;
+    padding: 2vh;
+    background-color: rgba(0, 86, 145, 0.1);
+    border-radius: 10px;
+}
+
+.fin-user-review h2 {
+    font-size: 1.8vw;
+    color: #005691;
+}
+
+.fin-user-review p {
+    font-size: 1.2vw;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Technical Comparison Table */
+.fin-technical-comparison {
+    margin-top: 5vh;
+    margin-bottom: 5vh;
+    width: 90%;
+}
+
+.fin-technical-comparison h2 {
+    font-size: 1.8vw;
+    color: #005691;
+    text-align: center;
+    margin-bottom: 2vh;
+}
+
+.fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 0.2rem 0.7rem rgba(0, 0, 0, 0.1);
+}
+
+.fin-table th,
+.fin-table td {
+    border: 1px solid #ddd;
+    padding: 1vh;
+    text-align: center;
+    font-size: 1.2vw;
+}
+
+.fin-table th {
+    background-color: #005691;
+    color: white;
+    font-weight: bold;
+}
+
+.fin-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Compare Other Cars Button */
+.fin-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 4vh;
+    margin-bottom: 6vh;
+}
+
+.fin-compare-btn {
+    padding: 1.5vh 2vw;
+    font-size: 1.2vw;
+    background-color: #005691;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.fin-compare-btn:hover {
+    background-color: #004A7C;
+}
+
+/* Responsive Design */
+@media (min-width: 1024px) and (max-width: 1366px) {
+    .fin-car-image {
+        width: 300px;
+        height: 200px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .fin-car-image {
+        width: 260px;
+        height: 160px;
+    }
+
+    .fin-car-box h3 {
+        font-size: 1.8vw;
+    }
+
+    .fin-user-review h2,
+    .fin-technical-comparison h2 {
+        font-size: 2.2vw;
+    }
+
+    .fin-user-review p,
+    .fin-table th,
+    .fin-table td {
+        font-size: 2vw;
+    }
+
+    .fin-compare-btn {
+        font-size: 2vw;
+    }
+}
+
+@media (max-width: 767px) {
+    .fin-image-comparison {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .fin-car-image {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .fin-car-box h3 {
+        font-size: 3vw;
+    }
+
+    .fin-user-review h2,
+    .fin-technical-comparison h2 {
+        font-size: 3vw;
+    }
+
+    .fin-user-review p,
+    .fin-table th,
+    .fin-table td {
+        font-size: 2.8vw;
+    }
+
+    .fin-compare-btn {
+        font-size: 2.8vw;
+    }
+}
