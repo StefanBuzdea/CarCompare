@@ -1,122 +1,99 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './SearchCars.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
-const cars = [
-    {
-        brand: "AC",
-        model: "AC 428 Convertible",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_1.jpg",
-        specifications: {
-            engine: "7.0L V8",
-            horsepower: "350 HP",
-            fuel: "Gasoline",
-            top_speed: "174 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA MDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/acura-mdx-2021-6991_15.jpg",
-        specifications: {
-            engine: "3.5L V6",
-            horsepower: "290 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA MDX ASpec",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURA-MDX-A-Spec-6304_1.jpg",
-        specifications: {
-            engine: "3.5L V6",
-            horsepower: "290 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA MDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURA-MDX-4836_1.jpg",
-        specifications: {
-            engine: "3.5L V6",
-            horsepower: "294 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA MDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURAMDX-4382_1.jpg",
-        specifications: {
-            engine: "3.7L V6",
-            horsepower: "300 HP",
-            fuel: "Gasoline",
-            top_speed: "137 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA MDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURAMDX-1422_1.jpg",
-        specifications: {
-            engine: "3.7L V6",
-            horsepower: "300 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA MDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURAMDX-1247_4.jpg",
-        specifications: {
-            engine: "3.5L V6",
-            horsepower: "240 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA RDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/acura-rdx-2021-7172_20.jpg",
-        specifications: {
-            engine: "2.0L VTEC",
-            horsepower: "272 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA RDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURA-RDX-6303_18.jpg",
-        specifications: {
-            engine: "2.0L Turbo",
-            horsepower: "275 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    },
-    {
-        brand: "ACURA",
-        model: "ACURA RDX",
-        image_url: "https://s1.cdn.autoevolution.com/images/gallery/ACURA-RDX-6078_11.jpg",
-        specifications: {
-            engine: "3.5L V6",
-            horsepower: "279 HP",
-            fuel: "Gasoline",
-            top_speed: "130 mph"
-        }
-    }
-];
 
 const SearchCars = () => {
+    const [cars, setCars] = useState([]);
+    const [page, setPage] = useState(0);
+    const [totalPages, setTotalPages] = useState(1);
+    const pageSize = 20; // Numărul de mașini pe pagină
+
+    useEffect(() => {
+        fetch(`http://localhost:8081/api/cars?page=${page}&size=${pageSize}`)
+            .then(response => response.json())
+            .then(data => {
+                setCars(data.content);
+                setTotalPages(data.totalPages);
+            })
+            .catch(error => console.error("Error fetching cars:", error));
+    }, [page]);
+
+    const [brands, setBrands] = useState([]);
+    const [models, setModels] = useState([]);
+    const [fuels, setFuels] = useState([]);
+    const [years, setYears] = useState([]);
+
+    useEffect(() => {
+        fetch("http://localhost:8081/api/cars/filters")
+            .then(response => response.json())
+            .then(data => {
+                setBrands(data.brands);
+                setModels(data.models);
+                setFuels(data.fuels);
+                setYears(data.years);
+            })
+            .catch(error => console.error("Error fetching filter options:", error));
+    }, []);
+
+    const [selectedBrand, setSelectedBrand] = useState("");
+    const [selectedModel, setSelectedModel] = useState("");
+    const [selectedFuel, setSelectedFuel] = useState("");
+    const [selectedYear, setSelectedYear] = useState("");
+
+    useEffect(() => {
+        let url = `http://localhost:8081/api/cars/filter?page=${page}&size=${pageSize}`;
+
+        if (selectedBrand) url += `&brand=${selectedBrand}`;
+        if (selectedModel) url += `&model=${selectedModel}`;
+        if (selectedFuel) url += `&fuel=${selectedFuel}`;
+        if (selectedYear) url += `&fromYear=${selectedYear}`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                setCars(data.content);
+                setTotalPages(data.totalPages);
+            })
+            .catch(error => console.error("Error fetching cars:", error));
+    }, [page, selectedBrand, selectedModel, selectedFuel, selectedYear]);
+
+
+    const nextPage = () => {
+        if (page < totalPages - 1) {
+            setPage(page + 1);
+        }
+    };
+
+    const prevPage = () => {
+        if (page > 0) {
+            setPage(page - 1);
+        }
+    };
+
+    const handleBrandChange = (e) => {
+        setPage(0); // Resetăm pagina la 0
+        setSelectedBrand(e.target.value);
+        setSelectedModel(""); // Resetăm modelul când schimbăm brand-ul
+    };
+    
+    const handleModelChange = (e) => {
+        setPage(0); // Resetăm pagina la 0
+        setSelectedModel(e.target.value);
+    };
+    
+    const handleFuelChange = (e) => {
+        setPage(0); // Resetăm pagina la 0
+        setSelectedFuel(e.target.value);
+    };
+    
+    const handleYearChange = (e) => {
+        setPage(0); // Resetăm pagina la 0
+        setSelectedYear(e.target.value);
+    };
+    
+
     return (
         <div className="sc-search-cars-page">
             <header className="header">
@@ -138,61 +115,76 @@ const SearchCars = () => {
             <section className="filters">
                 <div className="filter-group">
                     <label>Brand</label>
-                    <select>
-                        <option value="volkswagen">Volkswagen</option>
-                        <option value="audi">Audi</option>
-                        <option value="mercedes">Mercedes</option>
+                    <select value={selectedBrand} onChange={handleBrandChange}>
+                        <option value="">All</option>
+                        {brands && brands.map(brand => (
+                            <option key={brand} value={brand}>{brand}</option>
+                        ))}
                     </select>
                 </div>
+
                 <div className="filter-group">
                     <label>Model</label>
-                    <select>
-                        <option value="passat">Passat</option>
-                        <option value="cc">Cc</option>
-                        <option value="tiguan">Tiguan</option>
+                    <select value={selectedModel} onChange={handleModelChange} disabled={!selectedBrand}>
+                        <option value="">All</option>
+                        {models && models
+                            .filter(model => selectedBrand === "" || model.startsWith(selectedBrand))
+                            .map(model => (
+                                <option key={model} value={model}>{model}</option>
+                            ))}
                     </select>
                 </div>
+
+                <div className="filter-group">
+                    <label>Fuel</label>
+                    <select value={selectedFuel} onChange={handleFuelChange}>
+                        <option value="">All</option>
+                        {fuels && fuels.map(fuel => (
+                            <option key={fuel} value={fuel}>{fuel}</option>
+                        ))}
+                    </select>
+                </div>
+
                 <div className="filter-group">
                     <label>Year</label>
-                    <select>
-                        <option value="2015">2015</option>
-                        <option value="2016">2016</option>
-                        <option value="2017">2017</option>
-                    </select>
-                </div>
-                <div className="filter-group">
-                    <label>Color</label>
-                    <select>
-                        <option value="red">Red</option>
-                        <option value="blue">Blue</option>
-                        <option value="black">Black</option>
-                    </select>
-                </div>
-                <div className="filter-group">
-                    <label>Engine</label>
-                    <select>
-                        <option value="diesel">Diesel</option>
-                        <option value="petrol">Petrol</option>
-                        <option value="electric">Electric</option>
+                    <select value={selectedYear} onChange={handleYearChange}>
+                        <option value="">All</option>
+                        {years && years.map(year => (
+                            <option key={year} value={year}>{year}</option>
+                        ))}
                     </select>
                 </div>
             </section>
 
+
             <main className="sc-search-cars-main">
-                {cars.map((car, index) => (
-                    <Link to={`/carpage/`} className="sc-car-card">
-                        <img src={car.image_url} alt={`${car.brand} ${car.model}`} className="sc-car-image" />
-                        <div className="sc-car-info">
-                            <h2>{car.model}</h2>
-                            <ul>
-                                <li><strong>Engine:</strong> {car.specifications.engine}</li>
-                                <li><strong>Horsepower:</strong> {car.specifications.horsepower}</li>
-                                <li><strong>Fuel:</strong> {car.specifications.fuel}</li>
-                            </ul>
-                        </div>
-                    </Link>
-                
-                ))}
+                {cars.length > 0 ? (
+                    cars.map((car) => (
+                        <Link to={`/carpage/${car.id}`} key={car.id} className="sc-car-card">
+                            <img src={car.firstImageUrl} alt={`${car.brand} ${car.model}`} className="sc-car-image" />
+                            <div className="sc-car-info">
+                                <h2>{car.model}</h2>
+                                <ul>
+                                    <li><strong>Engine:</strong> {car.engineSpecsTitle || "N/A"}</li>
+                                    <li><strong>Horsepower:</strong> {car.power || "N/A"}</li>
+                                    <li><strong>Fuel:</strong> {car.fuel || "N/A"}</li>
+                                </ul>
+                            </div>
+                        </Link>
+                    ))
+                ) : (
+                    <p>Not Found...</p>
+                )}
+                {/* Bara de paginare */}
+                <div className="pagination">
+                    <button onClick={prevPage} disabled={page === 0}>
+                        ◄
+                    </button>
+                    <span>Page {page + 1} of {totalPages}</span>
+                    <button onClick={nextPage} disabled={page >= totalPages - 1}>
+                        ►
+                    </button>
+                </div>
             </main>
         </div>
     );

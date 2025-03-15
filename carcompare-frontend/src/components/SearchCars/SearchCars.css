@@ -70,6 +70,41 @@
     filter: brightness(50%); /* Întunecă culorile textului */
 }
 
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.pagination button {
+    background-color: #005691;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.pagination button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.pagination span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #004080;
+    transform: scale(1.05);
+    transition: all 0.2s ease-in-out;
+}
+
+
 @media (min-width: 768px) and (max-width: 1023px) {
     .sc-car-info h2 {
         font-size: 2vw;
@@ -78,6 +113,9 @@
     
     .sc-car-info ul li {
         font-size: 1.4vw;
+    }
+    .pagination span {
+        font-size: 16px;
     }
 }
 

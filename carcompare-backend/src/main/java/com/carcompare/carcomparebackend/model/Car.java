@@ -1,5 +1,6 @@
 package com.carcompare.carcomparebackend.model;
-
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -57,6 +58,7 @@ public class Car {
     private Integer totalImages;
 
     // Getters and Setters
+    // Getters and Setters
     public int getId() {
         return id;
     }
@@ -72,5 +74,60 @@ public class Car {
     public void setBrand(String brand) {
         this.brand = brand;
     }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public Integer getFromYear() {
+        return fromYear;
+    }
+
+    public String getEngineSpecsTitle() {
+        if (engineSpecsTitle == null || engineSpecsTitle.isEmpty()) {
+            return "N/A";
+        }
+
+        // Elimină orice paranteze și conținutul dintre ele
+        return engineSpecsTitle.replaceAll("\\s*\\([^)]*\\)", "").trim();
+    }
+
+    public String getPower() {
+        if (power == null || power.isEmpty()) {
+            return "N/A";
+        }
+
+        // Expresie regulată pentru a găsi prima valoare cu "HP"
+        Pattern pattern = Pattern.compile("(\\d+ HP)");
+        Matcher matcher = pattern.matcher(power);
+
+        if (matcher.find()) {
+            return matcher.group(1); // Returnează doar prima valoare de tip "350 HP"
+        }
+
+        return "N/A"; // Dacă nu găsește nimic, returnează "N/A"
+    }
+
+    public String getFuel() {
+        return fuel;
+    }
+
+    public String getFirstImageUrl() {
+        if (imageUrls == null || imageUrls.isEmpty()) {
+            return "https://via.placeholder.com/200"; // Placeholder dacă nu există imagini
+        }
+
+        // Împarte string-ul folosind ", " ca separator
+        String[] images = imageUrls.split(", ");
+
+        // Returnează prima imagine (dacă există)
+        return images.length > 0 ? images[0] : "https://via.placeholder.com/200";
+    }
+
+
     // ToString, Equals, and HashCode methods (optional for debugging)
 }
