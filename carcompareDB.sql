@@ -53,8 +53,34 @@ CREATE TABLE IF NOT EXISTS Car (
 );
 
 
+CREATE TABLE Car_Without_Duplicates LIKE Car;
 
-SELECT * FROM Car LIMIT 3900;
+INSERT INTO Car_Without_Duplicates
+SELECT * FROM Car 
+WHERE id IN (
+    SELECT MIN(id) FROM Car
+    GROUP BY brand, model, from_year, to_year, body_style, engine_specs_title, power
+);
+-- SELECT * FROM Car_Without_Duplicates LIMIT 200;
 
+
+DROP TABLE Car;
+ALTER TABLE Car_Without_Duplicates RENAME TO Car;
+
+-- SELECT COUNT(*) FROM Car;
+
+
+-- prevenire duplicate in viitor
+-- ALTER TABLE Car ADD UNIQUE(brand, model, from_year, to_year, body_style, engine_specs_title, power); 
+
+-- verif ca nu mai exista duplicate
+-- SELECT brand, model, from_year, to_year, body_style, engine_specs_title, power, COUNT(*) as duplicate_count
+-- FROM Car
+-- GROUP BY brand, model, from_year, to_year, body_style, engine_specs_title, power
+-- HAVING COUNT(*) > 1;
+
+ 
+
+SELECT * FROM Car LIMIT 2;
 -- SELECT image_urls FROM Car LIMIT 10; 
 

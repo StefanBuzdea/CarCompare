@@ -26,10 +26,16 @@ public class CarController {
             @RequestParam(required = false) String model,
             @RequestParam(required = false) String fuel,
             @RequestParam(required = false) Integer fromYear,
+            @RequestParam(required = false) String query,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
 
         Pageable pageable = PageRequest.of(page, size);
+
+        if (query != null && !query.isEmpty()) {
+            return carRepository.searchCars(query, pageable);
+        }
+
         return carRepository.findByFilters(brand, model, fuel, fromYear, pageable);
     }
 

@@ -23,4 +23,11 @@ public interface CarRepository extends JpaRepository<Car, Integer> {
                             @Param("fuel") String fuel,
                             @Param("fromYear") Integer fromYear,
                             Pageable pageable);
+
+    @Query("SELECT c FROM Car c WHERE " +
+            "LOWER(c.brand) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+            "LOWER(c.model) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+            "LOWER(c.fuel) LIKE LOWER(CONCAT('%', :query, '%'))")
+    Page<Car> searchCars(@Param("query") String query, Pageable pageable);
+
 }

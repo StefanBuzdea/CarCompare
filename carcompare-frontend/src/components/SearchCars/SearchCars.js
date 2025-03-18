@@ -1,10 +1,28 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import './SearchCars.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 
 const SearchCars = () => {
+
+    // cazul in care userul vine din homepage (filtre)
+    const location = useLocation();
+    const navigate = useNavigate();
+    const queryParams = new URLSearchParams(location.search);
+
+    const [searchInput, setSearchInput] = useState(queryParams.get("query") || ""); 
+    // pentru search
+    const searchQuery = queryParams.get("query") || "";
+    
+    // Extragem filtrele din URL
+    const initialBrand = queryParams.get("brand") || "";
+    const initialModel = queryParams.get("model") || "";
+    const initialFuel = queryParams.get("fuel") || "";
+    const initialYear = queryParams.get("fromYear") || "";
+    // end of case
+
     const [cars, setCars] = useState([]);
     const [page, setPage] = useState(0);
     const [totalPages, setTotalPages] = useState(1);
@@ -37,19 +55,28 @@ const SearchCars = () => {
             .catch(error => console.error("Error fetching filter options:", error));
     }, []);
 
-    const [selectedBrand, setSelectedBrand] = useState("");
-    const [selectedModel, setSelectedModel] = useState("");
-    const [selectedFuel, setSelectedFuel] = useState("");
-    const [selectedYear, setSelectedYear] = useState("");
+    const [selectedBrand, setSelectedBrand] = useState(initialBrand);
+    const [selectedModel, setSelectedModel] = useState(initialModel);
+    const [selectedFuel, setSelectedFuel] = useState(initialFuel);
+    const [selectedYear, setSelectedYear] = useState(initialYear);
 
+    // Fetch pentru lista de mașini în funcție de filtre sau căutare
     useEffect(() => {
         let url = `http://localhost:8081/api/cars/filter?page=${page}&size=${pageSize}`;
-
-        if (selectedBrand) url += `&brand=${selectedBrand}`;
-        if (selectedModel) url += `&model=${selectedModel}`;
-        if (selectedFuel) url += `&fuel=${selectedFuel}`;
-        if (selectedYear) url += `&fromYear=${selectedYear}`;
-
+    
+        // Dacă există o căutare, aplicăm doar căutarea
+        if (searchQuery) {
+            url += `&query=${encodeURIComponent(searchQuery)}`;
+        }
+    
+        // Dacă NU există o căutare, aplicăm filtrele
+        if (!searchQuery) {
+            if (selectedBrand) url += `&brand=${encodeURIComponent(selectedBrand)}`;
+            if (selectedModel) url += `&model=${encodeURIComponent(selectedModel)}`;
+            if (selectedFuel) url += `&fuel=${encodeURIComponent(selectedFuel)}`;
+            if (selectedYear) url += `&fromYear=${encodeURIComponent(selectedYear)}`;
+        }
+    
         fetch(url)
             .then(response => response.json())
             .then(data => {
@@ -57,7 +84,8 @@ const SearchCars = () => {
                 setTotalPages(data.totalPages);
             })
             .catch(error => console.error("Error fetching cars:", error));
-    }, [page, selectedBrand, selectedModel, selectedFuel, selectedYear]);
+    }, [page, searchQuery, selectedBrand, selectedModel, selectedFuel, selectedYear]);
+    
 
 
     const nextPage = () => {
@@ -72,27 +100,81 @@ const SearchCars = () => {
         }
     };
 
+    const updateFiltersInURL = ({ brand, model, fuel, fromYear }) => {
+        const queryParams = new URLSearchParams(location.search);
+
+        queryParams.delete("query"); // Eliminăm căutarea anterioară când aplicăm filtre
+    
+        if (brand) queryParams.set("brand", brand);
+        else queryParams.delete("brand");
+    
+        if (model) queryParams.set("model", model);
+        else queryParams.delete("model");
+    
+        if (fuel) queryParams.set("fuel", fuel);
+        else queryParams.delete("fuel");
+    
+        if (fromYear) queryParams.set("fromYear", fromYear);
+        else queryParams.delete("fromYear");
+    
+        navigate(`/searchcars?${queryParams.toString()}`);
+    };
+    
+
     const handleBrandChange = (e) => {
         setPage(0); // Resetăm pagina la 0
-        setSelectedBrand(e.target.value);
+        const newBrand = e.target.value;
+        setSelectedBrand(newBrand);
         setSelectedModel(""); // Resetăm modelul când schimbăm brand-ul
+        setSearchInput(""); // Resetăm bara de căutare
+
+        updateFiltersInURL({ brand: newBrand, model: "", fuel: selectedFuel, fromYear: selectedYear });
     };
     
     const handleModelChange = (e) => {
         setPage(0); // Resetăm pagina la 0
-        setSelectedModel(e.target.value);
+        const newModel = e.target.value;
+        setSelectedModel(newModel);
+        setSearchInput(""); // Resetăm bara de căutare
+
+        updateFiltersInURL({ brand: selectedBrand, model: newModel, fuel: selectedFuel, fromYear: selectedYear });
     };
     
     const handleFuelChange = (e) => {
         setPage(0); // Resetăm pagina la 0
-        setSelectedFuel(e.target.value);
+        const newFuel = e.target.value;
+        setSelectedFuel(newFuel);
+        setSearchInput(""); // Resetăm bara de căutare
+
+        updateFiltersInURL({ brand: selectedBrand, model: selectedModel, fuel: newFuel, fromYear: selectedYear });
     };
     
     const handleYearChange = (e) => {
         setPage(0); // Resetăm pagina la 0
-        setSelectedYear(e.target.value);
+        const newYear = e.target.value;
+        setSelectedYear(newYear);
+        setSearchInput(""); // Resetăm bara de căutare
+
+        updateFiltersInURL({ brand: selectedBrand, model: selectedModel, fuel: selectedFuel, fromYear: newYear });
     };
     
+    // Funcția pentru căutare când utilizatorul apasă Enter
+    const handleSearch = (e) => {
+    if (e.key === "Enter" && searchInput.trim() !== "") {
+        const queryParams = new URLSearchParams();
+
+        queryParams.set("query", searchInput.trim());
+
+        // Resetăm toate filtrele la "All"
+        setSelectedBrand("");
+        setSelectedModel("");
+        setSelectedFuel("");
+        setSelectedYear("");
+
+        navigate(`/searchcars?${queryParams.toString()}`);
+    }
+};
+
 
     return (
         <div className="sc-search-cars-page">
@@ -103,7 +185,14 @@ const SearchCars = () => {
                     </a>
                 </div>
                 <div className="search-container">
-                    <input type="text" className="search-bar" placeholder="Search cars..." />
+                    <input
+                        type="text"
+                        className="search-bar"
+                        placeholder="Search cars..."
+                        value={searchInput}
+                        onChange={(e) => setSearchInput(e.target.value)}
+                        onKeyDown={handleSearch} // Căutare la Enter
+                    />
                 </div>
                 <div className="auth-buttons">
                     <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
@@ -125,7 +214,7 @@ const SearchCars = () => {
 
                 <div className="filter-group">
                     <label>Model</label>
-                    <select value={selectedModel} onChange={handleModelChange} disabled={!selectedBrand}>
+                    <select value={selectedModel} onChange={handleModelChange}>
                         <option value="">All</option>
                         {models && models
                             .filter(model => selectedBrand === "" || model.startsWith(selectedBrand))
