@@ -83,6 +83,310 @@ public class Car {
         this.model = model;
     }
 
+    public String getProductionYears() {
+        return productionYears;
+    }
+
+    public void setProductionYears(String productionYears) {
+        this.productionYears = productionYears;
+    }
+
+    public Integer getToYear() {
+        return toYear;
+    }
+
+    public void setToYear(Integer toYear) {
+        this.toYear = toYear;
+    }
+
+    public String getBodyStyle() {
+        return bodyStyle;
+    }
+
+    public void setBodyStyle(String bodyStyle) {
+        this.bodyStyle = bodyStyle;
+    }
+
+    public String getSegment() {
+        return segment;
+    }
+
+    public void setSegment(String segment) {
+        this.segment = segment;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getCylinders() {
+        return cylinders;
+    }
+
+    public void setCylinders(String cylinders) {
+        this.cylinders = cylinders;
+    }
+
+    public String getDisplacement() {
+        return displacement;
+    }
+
+    public void setDisplacement(String displacement) {
+        this.displacement = displacement;
+    }
+
+    public String getTorque() {
+        return torque;
+    }
+
+    public void setTorque(String torque) {
+        this.torque = torque;
+    }
+
+    public String getFuelSystem() {
+        return fuelSystem;
+    }
+
+    public void setFuelSystem(String fuelSystem) {
+        this.fuelSystem = fuelSystem;
+    }
+
+    public String getFuelCapacity() {
+        return fuelCapacity;
+    }
+
+    public void setFuelCapacity(String fuelCapacity) {
+        this.fuelCapacity = fuelCapacity;
+    }
+
+    public String getTopSpeed() {
+        return topSpeed;
+    }
+
+    public void setTopSpeed(String topSpeed) {
+        this.topSpeed = topSpeed;
+    }
+
+    public String getDriveType() {
+        return driveType;
+    }
+
+    public void setDriveType(String driveType) {
+        this.driveType = driveType;
+    }
+
+    public String getGearbox() {
+        return gearbox;
+    }
+
+    public void setGearbox(String gearbox) {
+        this.gearbox = gearbox;
+    }
+
+    public String getFront() {
+        return front;
+    }
+
+    public void setFront(String front) {
+        this.front = front;
+    }
+
+    public String getRear() {
+        return rear;
+    }
+
+    public void setRear(String rear) {
+        this.rear = rear;
+    }
+
+    public String getTireSize() {
+        return tireSize;
+    }
+
+    public void setTireSize(String tireSize) {
+        this.tireSize = tireSize;
+    }
+
+    public String getLength() {
+        return length;
+    }
+
+    public void setLength(String length) {
+        this.length = length;
+    }
+
+    public String getWidth() {
+        return width;
+    }
+
+    public void setWidth(String width) {
+        this.width = width;
+    }
+
+    public String getHeight() {
+        return height;
+    }
+
+    public void setHeight(String height) {
+        this.height = height;
+    }
+
+    public String getFrontRearTrack() {
+        return frontRearTrack;
+    }
+
+    public void setFrontRearTrack(String frontRearTrack) {
+        this.frontRearTrack = frontRearTrack;
+    }
+
+    public String getWheelbase() {
+        return wheelbase;
+    }
+
+    public void setWheelbase(String wheelbase) {
+        this.wheelbase = wheelbase;
+    }
+
+    public String getCargoVolume() {
+        return cargoVolume;
+    }
+
+    public void setCargoVolume(String cargoVolume) {
+        this.cargoVolume = cargoVolume;
+    }
+
+    public String getUnladenWeight() {
+        return unladenWeight;
+    }
+
+    public void setUnladenWeight(String unladenWeight) {
+        this.unladenWeight = unladenWeight;
+    }
+
+    public String getHighway() {
+        return highway;
+    }
+
+    public void setHighway(String highway) {
+        this.highway = highway;
+    }
+
+    public String getCombined() {
+        return combined;
+    }
+
+    public void setCombined(String combined) {
+        this.combined = combined;
+    }
+
+    public String getAcceleration() {
+        return acceleration;
+    }
+
+    public void setAcceleration(String acceleration) {
+        this.acceleration = acceleration;
+    }
+
+    public String getAerodynamics() {
+        return aerodynamics;
+    }
+
+    public void setAerodynamics(String aerodynamics) {
+        this.aerodynamics = aerodynamics;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getGroundClearance() {
+        return groundClearance;
+    }
+
+    public void setGroundClearance(String groundClearance) {
+        this.groundClearance = groundClearance;
+    }
+
+    public String getGrossWeightLimit() {
+        return grossWeightLimit;
+    }
+
+    public void setGrossWeightLimit(String grossWeightLimit) {
+        this.grossWeightLimit = grossWeightLimit;
+    }
+
+    public String getBrandUrl() {
+        return brandUrl;
+    }
+
+    public void setBrandUrl(String brandUrl) {
+        this.brandUrl = brandUrl;
+    }
+
+    public String getBrandLogoUrl() {
+        return brandLogoUrl;
+    }
+
+    public void setBrandLogoUrl(String brandLogoUrl) {
+        this.brandLogoUrl = brandLogoUrl;
+    }
+
+    public String getModelUrl() {
+        return modelUrl;
+    }
+
+    public void setModelUrl(String modelUrl) {
+        this.modelUrl = modelUrl;
+    }
+
+    public String getImageUrls() {
+        return imageUrls;
+    }
+
+    public void setImageUrls(String imageUrls) {
+        this.imageUrls = imageUrls;
+    }
+
+    public String getImageFileNames() {
+        return imageFileNames;
+    }
+
+    public void setImageFileNames(String imageFileNames) {
+        this.imageFileNames = imageFileNames;
+    }
+
+    public String getDirPath() {
+        return dirPath;
+    }
+
+    public void setDirPath(String dirPath) {
+        this.dirPath = dirPath;
+    }
+
+    public Integer getTotalImages() {
+        return totalImages;
+    }
+
+    public void setTotalImages(Integer totalImages) {
+        this.totalImages = totalImages;
+    }
+
     public Integer getFromYear() {
         return fromYear;
     }

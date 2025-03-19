@@ -23,7 +23,7 @@ const App = () => {
                 <Route path="/forgot-password" element={<ForgotPassword />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/contact" element={<ContactPage />} />
-                <Route path="/carpage" element={<CarPage />} />
+                <Route path="/carpage/:id" element={<CarPage />} />
                 <Route path="/searchcars" element={<SearchCars />} />
                 <Route path="/comparecars" element={<ComparePage />} />
                 <Route path="/findcarbyimage" element={<FindCarByImage />} />

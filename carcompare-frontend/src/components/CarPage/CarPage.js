@@ -1,47 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import './CarPage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const CarPage = () => {
+    const { id } = useParams();
+    const [car, setCar] = useState(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-    const car = {
-        brand: "AC",
-        model: "AC 428 Convertible",
-        production_years: "1966, 1967, 1968, 1969, 1970, 1971",
-        engine_specs_title: "7.0L V8 3AT (350 HP)",
-        cylinders: "V8",
-        displacement: "7017 cm3",
-        power: "350 HP @ 4600 RPM",
-        torque: "462 lb-ft @ 2800 RPM",
-        fuel: "Gasoline",
-        top_speed: "174 mph (4420 mm)",
-        unladen_weight: "3143 lbs (1426 kg)",
-        length: "174 in (4420 mm)",
-        width: "67 in (1702 mm)",
-        height: "51 in (1295 mm)",
-        brand_logo_url: "https://s1.cdn.autoevolution.com/images/producers/ac-sm.jpg",
-        model_url: "https://www.autoevolution.com/cars/ac-428-convertible-1966.html",
-        image_urls: [
-            "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_1.jpg",
-            "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_2.jpg",
-            "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_3.jpg",
-            "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_4.jpg",
-            "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_5.jpg",
-            "https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_6.jpg"
-        ],
-        reviews: [
-            { username: "JohnDoe", comment: "Fantastic car, a true classic!", rating: 5 },
-            { username: "CarFanatic", comment: "Incredible design, but not the best performance.", rating: 4 }
-        ]
-    };
+    useEffect(() => {
+        fetch(`http://localhost:8081/api/cars/${id}`)
+            .then(response => response.json())
+            .then(data => setCar(data))
+            .catch(error => console.error("Error fetching car details:", error));
+    }, [id]);
+
+    if (!car) {
+        return <p>Loading car details...</p>;
+    }
+
+    // Evită eroarea .split() pe undefined
+    const imageUrls = car.imageUrls ? car.imageUrls.split(', ') : ["https://via.placeholder.com/200"];
 
     const nextImage = () => {
-        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % car.image_urls.length);
+        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % imageUrls.length);
     };
 
     const prevImage = () => {
-        setCurrentImageIndex((prevIndex) => (prevIndex - 1 + car.image_urls.length) % car.image_urls.length);
+        setCurrentImageIndex((prevIndex) => (prevIndex - 1 + imageUrls.length) % imageUrls.length);
     };
 
     return (
@@ -67,7 +53,7 @@ const CarPage = () => {
                         <div className="cp-image-container">
                             <button className="cp-arrow cp-left" onClick={prevImage}>{"<"}</button>
                             <img
-                                src={car.image_urls[currentImageIndex]}
+                                src={imageUrls[currentImageIndex]}
                                 alt={`${car.brand} ${car.model}`}
                                 className="cp-car-image"
                             />
@@ -84,57 +70,23 @@ const CarPage = () => {
                             <h3>Specifications</h3>
                             <table className="cp-specs-table">
                                 <tbody>
-                                    <tr>
-                                        <th>Engine</th>
-                                        <td>{car.engine_specs_title}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Cylinders</th>
-                                        <td>{car.cylinders}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Displacement</th>
-                                        <td>{car.displacement}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Power</th>
-                                        <td>{car.power}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Torque</th>
-                                        <td>{car.torque}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Fuel Type</th>
-                                        <td>{car.fuel}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Top Speed</th>
-                                        <td>{car.top_speed}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Weight</th>
-                                        <td>{car.unladen_weight}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Length</th>
-                                        <td>{car.length}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Width</th>
-                                        <td>{car.width}</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Height</th>
-                                        <td>{car.height}</td>
-                                    </tr>
+                                    <tr><th>Engine</th><td>{car.engineSpecsTitle || "N/A"}</td></tr>
+                                    <tr><th>Cylinders</th><td>{car.cylinders || "N/A"}</td></tr>
+                                    <tr><th>Displacement</th><td>{car.displacement || "N/A"}</td></tr>
+                                    <tr><th>Power</th><td>{car.power || "N/A"}</td></tr>
+                                    <tr><th>Torque</th><td>{car.torque || "N/A"}</td></tr>
+                                    <tr><th>Fuel Type</th><td>{car.fuel || "N/A"}</td></tr>
+                                    <tr><th>Top Speed</th><td>{car.topSpeed || "N/A"}</td></tr>
+                                    <tr><th>Weight</th><td>{car.unladenWeight || "N/A"}</td></tr>
+                                    <tr><th>Length</th><td>{car.length || "N/A"}</td></tr>
+                                    <tr><th>Width</th><td>{car.width || "N/A"}</td></tr>
+                                    <tr><th>Height</th><td>{car.height || "N/A"}</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-
-                <section className="cp-user-reviews">
+                {/* <section className="cp-user-reviews">
                     <h3>User Reviews</h3>
                     <div className="cp-reviews">
                         {car.reviews.map((review, index) => (
@@ -144,9 +96,8 @@ const CarPage = () => {
                             </div>
                         ))}
                     </div>
-                </section>
+                </section> */}
             </main>
-
         </div>
     );
 };

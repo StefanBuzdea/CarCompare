@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -87,7 +88,14 @@ public class CarController {
 
     @GetMapping("/{id}")
     public Car getCarById(@PathVariable int id) {
-        return carRepository.findById(id)
+        Car car = carRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Car not found with ID: " + id));
+        return car;
     }
+//    @GetMapping("/{id}")
+//    public ResponseEntity<Car> getCarById(@PathVariable int id) {
+//    return carRepository.findById(id)
+//            .map(car -> ResponseEntity.ok().body(car))
+//            .orElseGet(() -> ResponseEntity.notFound().build());
+//    }
 }

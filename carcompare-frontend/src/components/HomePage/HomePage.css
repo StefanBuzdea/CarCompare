@@ -295,7 +295,7 @@ body {
 
     .filter-group select {
         padding: 0.6vw;
-        font-size: 0.9vw;
+        font-size: 1vw;
     }
 
     /* Main content */
@@ -375,12 +375,12 @@ body {
     /* Filters under Search Bar */
     .filters {
         gap: 1.4vw;
-        width: 70%;
+        width: 60%;
         margin: 5vh auto;
     }
 
     .filter-group label {
-        font-size: 1.3vw;
+        font-size: 1.4vw;
         margin-bottom: 1.4vh;
     }
 
@@ -465,9 +465,18 @@ body {
 
     /* Filters under Search Bar */
     .filters {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column; /* Se aliniază unul sub altul */
+        align-items: center;
         gap: 3vw;
         width: 80%;
         margin: 5vh auto;
+    }
+
+    .filter-group {
+        width: 80%; /* Fiecare filtru ocupă 80% din lățime */
+        text-align: center;
     }
 
     .filter-group label {
@@ -478,6 +487,7 @@ body {
     .filter-group select {
         padding: 1vw;
         font-size: 2.6vw;
+        width: 100%;
     }
 
     /* Main content */
