@@ -9,10 +9,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/api/cars")
@@ -21,24 +20,69 @@ public class CarController {
     @Autowired
     private CarRepository carRepository;
 
+    @GetMapping("/all")
+    public List<Car> getAllCarsRaw() {
+        return carRepository.findAll();
+    }
+
     @GetMapping("/filter")
-    public Page<Car> filterCars(
+    public ResponseEntity<Page<Car>> filterCars(
             @RequestParam(required = false) String brand,
             @RequestParam(required = false) String model,
             @RequestParam(required = false) String fuel,
-            @RequestParam(required = false) Integer fromYear,
+            @RequestParam(required = false) String year,
             @RequestParam(required = false) String query,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
 
         Pageable pageable = PageRequest.of(page, size);
 
+        // Căutare liberă
         if (query != null && !query.isEmpty()) {
-            return carRepository.searchCars(query, pageable);
+            return ResponseEntity.ok(carRepository.searchCars(query, pageable));
         }
 
-        return carRepository.findByFilters(brand, model, fuel, fromYear, pageable);
+        List<Car> cars = carRepository.findAll().stream()
+                .filter(c -> brand == null || (c.getBrand() != null && c.getBrand().equalsIgnoreCase(brand)))
+                .filter(c -> model == null || (c.getModel() != null && c.getModel().equalsIgnoreCase(model)))
+                .filter(c -> fuel == null || (c.getFuel() != null && c.getFuel().equalsIgnoreCase(fuel)))
+                .filter(c -> {
+                    if (year == null || year.isEmpty()) return true;
+
+                    try {
+                        int selectedYear = Integer.parseInt(year);
+
+                        if (c.getProductionYears() == null) return false;
+
+                        return Arrays.stream(c.getProductionYears().split(",\\s*"))
+                                .map(String::trim)
+                                .map(y -> {
+                                    try {
+                                        return Integer.parseInt(y);
+                                    } catch (NumberFormatException e) {
+                                        return -1;
+                                    }
+                                })
+                                .anyMatch(y -> y >= selectedYear);
+
+                    } catch (NumberFormatException e) {
+                        return false;
+                    }
+                })
+                .collect(Collectors.toList());
+
+
+        int start = (int) pageable.getOffset();
+        int end = Math.min((start + pageable.getPageSize()), cars.size());
+        Page<Car> pageResult = Page.empty(pageable);
+
+        if (start <= end) {
+            pageResult = new org.springframework.data.domain.PageImpl<>(cars.subList(start, end), pageable, cars.size());
+        }
+
+        return ResponseEntity.ok(pageResult);
     }
+
 
     @GetMapping("/filters")
     public Map<String, List<String>> getFilters() {
@@ -64,10 +108,12 @@ public class CarController {
                 .collect(Collectors.toList());
 
         List<String> years = cars.stream()
-                .map(car -> String.valueOf(car.getFromYear()))
+                .flatMap(car -> car.getProductionYears() != null ?
+                        Arrays.stream(car.getProductionYears().split(",\\s*")) : Stream.empty())
                 .distinct()
                 .sorted()
                 .collect(Collectors.toList());
+
 
         Map<String, List<String>> filters = new HashMap<>();
         filters.put("brands", brands);
@@ -98,4 +144,7 @@ public class CarController {
 //            .map(car -> ResponseEntity.ok().body(car))
 //            .orElseGet(() -> ResponseEntity.notFound().build());
 //    }
+
+
+
 }

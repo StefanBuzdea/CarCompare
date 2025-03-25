@@ -1,9 +1,20 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useParams } from 'react-router-dom';
 import './CarPage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const CarPage = () => {
+
+    const navigate = useNavigate();
+    const [searchQuery, setSearchQuery] = useState("");
+
+    const handleSearch = (e) => {
+        if (e.key === "Enter" && searchQuery.trim() !== "") {
+            navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
+        }
+    };
+
     const { id } = useParams();
     const [car, setCar] = useState(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -39,7 +50,14 @@ const CarPage = () => {
                     </a>
                 </div>
                 <div className="search-container">
-                    <input type="text" className="search-bar" placeholder="Search cars..." />
+                    <input
+                        type="text"
+                        className="search-bar"
+                        placeholder="Search cars..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onKeyDown={handleSearch}
+                    />
                 </div>
                 <div className="auth-buttons">
                     <button className="auth-btn" onClick={() => window.location.href = '/login'} >Login</button>
@@ -61,7 +79,21 @@ const CarPage = () => {
                         </div>
                         <div className="cp-title-button-container">
                             <h2>{car.model}</h2>
-                            <button className="cp-compare-btn">Compare With Another Car</button>
+                            <button
+                                className="cp-compare-btn"
+                                onClick={() =>
+                                    navigate("/comparecars", {
+                                        state: {
+                                            brand: car.brand,
+                                            model: car.model,
+                                            year: car.productionYears?.split(",")[0]?.trim() || ""
+                                        }
+                                    })
+                                }
+                            >
+                                Compare With Another Car
+                            </button>
+
                         </div>
                     </div>
 

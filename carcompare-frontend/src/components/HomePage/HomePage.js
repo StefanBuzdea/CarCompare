@@ -4,23 +4,18 @@ import './HomePage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const HomePage = () => {
-
     const navigate = useNavigate();
-
-    //pentru search (cu search bar)
     const [searchQuery, setSearchQuery] = useState("");
-
-    const handleSearch = (e) => {
-        if (e.key === "Enter" && searchQuery.trim() !== "") {
-            navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
-        }
-    };
-    // end of case search
 
     const [brands, setBrands] = useState([]);
     const [models, setModels] = useState([]);
     const [fuels, setFuels] = useState([]);
     const [years, setYears] = useState([]);
+
+    const [selectedBrand, setSelectedBrand] = useState("");
+    const [selectedModel, setSelectedModel] = useState("");
+    const [selectedFuel, setSelectedFuel] = useState("");
+    const [selectedYear, setSelectedYear] = useState("");
 
     useEffect(() => {
         fetch("http://localhost:8081/api/cars/filters")
@@ -34,19 +29,24 @@ const HomePage = () => {
             .catch(error => console.error("Error fetching filter options:", error));
     }, []);
 
-    const handleFilterChange = (filterType, value) => {
+    const handleSearch = (e) => {
+        if (e.key === "Enter" && searchQuery.trim() !== "") {
+            navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
+        }
+    };
+
+    const applyFilters = () => {
         const queryParams = new URLSearchParams();
-        if (filterType === "brand") queryParams.set("brand", value);
-        if (filterType === "model") queryParams.set("model", value);
-        if (filterType === "fuel") queryParams.set("fuel", value);
-        if (filterType === "year") queryParams.set("fromYear", value);
+        if (selectedBrand) queryParams.set("brand", selectedBrand);
+        if (selectedModel) queryParams.set("model", selectedModel);
+        if (selectedFuel) queryParams.set("fuel", selectedFuel);
+        if (selectedYear) queryParams.set("year", selectedYear);
 
         navigate(`/searchcars?${queryParams.toString()}`);
     };
 
     return (
         <div className="homepage">
-            {/* Header */}
             <header className="header">
                 <div className="logo">
                     <img src={logoCarCompare} alt="Car Compare Logo" className="logo-image" />
@@ -71,43 +71,57 @@ const HomePage = () => {
             <section className="filters">
                 <div className="filter-group">
                     <label>Brand</label>
-                    <select onChange={(e) => handleFilterChange("brand", e.target.value)}>
+                    <select value={selectedBrand} onChange={(e) => {
+                        setSelectedBrand(e.target.value);
+                        setSelectedModel(""); // reset model când se schimbă brandul
+                    }}>
                         <option value="">All</option>
                         {brands.map(brand => (
                             <option key={brand} value={brand}>{brand}</option>
                         ))}
                     </select>
                 </div>
+
                 <div className="filter-group">
                     <label>Model</label>
-                    <select onChange={(e) => handleFilterChange("model", e.target.value)}>
+                    <select
+                        value={selectedModel}
+                        onChange={(e) => setSelectedModel(e.target.value)}
+                        disabled={selectedBrand === ""}
+                    >
                         <option value="">All</option>
-                        {models.map(model => (
-                            <option key={model} value={model}>{model}</option>
-                        ))}
+                        {models
+                            .filter(model => selectedBrand === "" || model.startsWith(selectedBrand))
+                            .map(model => (
+                                <option key={model} value={model}>{model}</option>
+                            ))}
                     </select>
                 </div>
+
                 <div className="filter-group">
                     <label>Fuel</label>
-                    <select onChange={(e) => handleFilterChange("fuel", e.target.value)}>
+                    <select value={selectedFuel} onChange={(e) => setSelectedFuel(e.target.value)}>
                         <option value="">All</option>
                         {fuels.map(fuel => (
                             <option key={fuel} value={fuel}>{fuel}</option>
                         ))}
                     </select>
                 </div>
+
                 <div className="filter-group">
                     <label>Year</label>
-                    <select onChange={(e) => handleFilterChange("year", e.target.value)}>
+                    <select value={selectedYear} onChange={(e) => setSelectedYear(e.target.value)}>
                         <option value="">All</option>
                         {years.map(year => (
                             <option key={year} value={year}>{year}</option>
                         ))}
                     </select>
                 </div>
+
             </section>
 
-            {/* Main Content */}
+            <button className="apply-filters-btn" onClick={applyFilters}>Apply Filters</button>
+
             <main className="homepage-main">
                 <div className="feature-container">
                     <div className="feature-box compare">

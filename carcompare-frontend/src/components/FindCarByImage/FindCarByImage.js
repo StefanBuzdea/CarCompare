@@ -1,8 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './FindCarByImage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const FindCarByImage = () => {
+
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearch = (e) => {
+    if (e.key === "Enter" && searchQuery.trim() !== "") {
+      navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+
   const [imageSelected, setImageSelected] = useState(false);
   const [carData, setCarData] = useState(null);
 
@@ -56,7 +67,14 @@ const FindCarByImage = () => {
           </a>
         </div>
         <div className="search-container">
-          <input type="text" className="search-bar" placeholder="Search cars..." />
+          <input
+            type="text"
+            className="search-bar"
+            placeholder="Search cars..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={handleSearch}
+          />
         </div>
         <div className="auth-buttons">
           <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
