@@ -8,6 +8,8 @@ const FindCarByImage = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
 
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const handleSearch = (e) => {
     if (e.key === "Enter" && searchQuery.trim() !== "") {
       navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
@@ -55,7 +57,26 @@ const FindCarByImage = () => {
         setImageSelected(false); // Reîntoarce butonul la starea inițială "Upload Image"
       }, 600); // Delay pentru a asigura că scroll-ul s-a încheiat înainte de a reseta butonul
     }
+
+    fetch("http://localhost:8081/api/users/me", {
+      credentials: "include"
+    })
+      .then(res => res.text())
+      .then(text => {
+        setIsLoggedIn(text.startsWith("Logged in as:"));
+      })
+      .catch(err => console.error("Session check error:", err));
   }, [carData]);
+
+  const handleLogout = () => {
+    fetch("http://localhost:8081/api/users/logout", {
+      method: "POST",
+      credentials: "include"
+    }).then(() => {
+      setIsLoggedIn(false);
+      window.location.reload();
+    });
+  };
 
   return (
     <div className="findcarbyimage">
@@ -77,8 +98,14 @@ const FindCarByImage = () => {
           />
         </div>
         <div className="auth-buttons">
-          <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
-          <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+          {isLoggedIn ? (
+            <button className="auth-btn" onClick={handleLogout}>Logout</button>
+          ) : (
+            <>
+              <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
+              <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+            </>
+          )}
         </div>
       </header>
 

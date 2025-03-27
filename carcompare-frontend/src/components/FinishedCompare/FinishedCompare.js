@@ -9,6 +9,8 @@ const FinishedCompare = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState("");
 
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
     const handleSearch = (e) => {
         if (e.key === "Enter" && searchQuery.trim() !== "") {
             navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
@@ -27,7 +29,27 @@ const FinishedCompare = () => {
                 fetch(`http://localhost:8081/api/cars/${car2Id}`).then(res => res.json())
             ]).then(setCars);
         }
+
+        fetch("http://localhost:8081/api/users/me", {
+            credentials: "include"
+        })
+            .then(res => res.text())
+            .then(text => {
+                setIsLoggedIn(text.startsWith("Logged in as:"));
+            })
+            .catch(err => console.error("Session check error:", err));
+
     }, [car1Id, car2Id]);
+
+    const handleLogout = () => {
+        fetch("http://localhost:8081/api/users/logout", {
+            method: "POST",
+            credentials: "include"
+        }).then(() => {
+            setIsLoggedIn(false);
+            window.location.reload();
+        });
+    };
 
     const handleCarClick = (id) => {
         window.location.href = `/carpage/${id}`;
@@ -53,8 +75,14 @@ const FinishedCompare = () => {
                     />
                 </div>
                 <div className="auth-buttons">
-                    <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
-                    <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                    {isLoggedIn ? (
+                        <button className="auth-btn" onClick={handleLogout}>Logout</button>
+                    ) : (
+                        <>
+                            <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
+                            <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                        </>
+                    )}
                 </div>
             </header>
 

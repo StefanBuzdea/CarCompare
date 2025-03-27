@@ -9,6 +9,8 @@ const CarPage = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState("");
 
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
     const handleSearch = (e) => {
         if (e.key === "Enter" && searchQuery.trim() !== "") {
             navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
@@ -24,7 +26,26 @@ const CarPage = () => {
             .then(response => response.json())
             .then(data => setCar(data))
             .catch(error => console.error("Error fetching car details:", error));
+
+        fetch("http://localhost:8081/api/users/me", {
+            credentials: "include"
+        })
+            .then(res => res.text())
+            .then(text => {
+                setIsLoggedIn(text.startsWith("Logged in as:"));
+            })
+            .catch(err => console.error("Session check error:", err));
     }, [id]);
+
+    const handleLogout = () => {
+        fetch("http://localhost:8081/api/users/logout", {
+            method: "POST",
+            credentials: "include"
+        }).then(() => {
+            setIsLoggedIn(false);
+            window.location.reload();
+        });
+    };
 
     if (!car) {
         return <p>Loading car details...</p>;
@@ -60,8 +81,14 @@ const CarPage = () => {
                     />
                 </div>
                 <div className="auth-buttons">
-                    <button className="auth-btn" onClick={() => window.location.href = '/login'} >Login</button>
-                    <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                    {isLoggedIn ? (
+                        <button className="auth-btn" onClick={handleLogout}>Logout</button>
+                    ) : (
+                        <>
+                            <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
+                            <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                        </>
+                    )}
                 </div>
             </header>
 

@@ -11,6 +11,8 @@ const SearchCars = () => {
     const [searchInput, setSearchInput] = useState(queryParams.get("query") || "");
     const searchQuery = queryParams.get("query") || "";
 
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
     const initialBrand = queryParams.get("brand") || "";
     const initialModel = queryParams.get("model") || "";
     const initialFuel = queryParams.get("fuel") || "";
@@ -41,6 +43,15 @@ const SearchCars = () => {
                 setYears(data.years || []);
             })
             .catch(error => console.error("Error fetching filter options:", error));
+
+        fetch("http://localhost:8081/api/users/me", {
+            credentials: "include"
+        })
+            .then(res => res.text())
+            .then(text => {
+                setIsLoggedIn(text.startsWith("Logged in as:"));
+            })
+            .catch(err => console.error("Session check error:", err));
     }, []);
 
     useEffect(() => {
@@ -60,9 +71,19 @@ const SearchCars = () => {
             .then(data => {
                 setCars(data?.content || []);
                 setTotalPages(data?.totalPages || 1);
-            })            
+            })
             .catch(error => console.error("Error fetching cars:", error));
     }, [location.search, page, initialBrand, initialModel, initialFuel, initialYear, searchQuery]);
+
+    const handleLogout = () => {
+        fetch("http://localhost:8081/api/users/logout", {
+            method: "POST",
+            credentials: "include"
+        }).then(() => {
+            setIsLoggedIn(false);
+            window.location.reload();
+        });
+    };
 
     const handleSearch = (e) => {
         if (e.key === "Enter" && searchInput.trim() !== "") {
@@ -118,8 +139,14 @@ const SearchCars = () => {
                     />
                 </div>
                 <div className="auth-buttons">
-                    <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
-                    <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                    {isLoggedIn ? (
+                        <button className="auth-btn" onClick={handleLogout}>Logout</button>
+                    ) : (
+                        <>
+                            <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
+                            <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                        </>
+                    )}
                 </div>
             </header>
 

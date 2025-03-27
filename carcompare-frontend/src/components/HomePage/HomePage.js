@@ -7,6 +7,8 @@ const HomePage = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState("");
 
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
     const [brands, setBrands] = useState([]);
     const [models, setModels] = useState([]);
     const [fuels, setFuels] = useState([]);
@@ -27,7 +29,28 @@ const HomePage = () => {
                 setYears(data.years || []);
             })
             .catch(error => console.error("Error fetching filter options:", error));
+
+        fetch("http://localhost:8081/api/users/me", {
+            credentials: "include"
+        })
+            .then(res => res.text())
+            .then(text => {
+                setIsLoggedIn(text.startsWith("Logged in as:"));
+            })
+            .catch(err => console.error("Session check error:", err));
+
     }, []);
+
+    const handleLogout = () => {
+        fetch("http://localhost:8081/api/users/logout", {
+            method: "POST",
+            credentials: "include"
+        }).then(() => {
+            setIsLoggedIn(false);
+            window.location.reload();
+        });
+    };
+
 
     const handleSearch = (e) => {
         if (e.key === "Enter" && searchQuery.trim() !== "") {
@@ -62,8 +85,14 @@ const HomePage = () => {
                     />
                 </div>
                 <div className="auth-buttons">
-                    <button className="auth-btn" onClick={() => window.location.href = '/login'} >Login</button>
-                    <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                    {isLoggedIn ? (
+                        <button className="auth-btn" onClick={handleLogout}>Logout</button>
+                    ) : (
+                        <>
+                            <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
+                            <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                        </>
+                    )}
                 </div>
             </header>
 

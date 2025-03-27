@@ -8,6 +8,8 @@ const ComparePage = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState("");
 
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
     const handleSearch = (e) => {
         if (e.key === "Enter" && searchQuery.trim() !== "") {
             navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
@@ -34,7 +36,7 @@ const ComparePage = () => {
             .then(res => res.json())
             .then(data => {
                 setAllCars(data || []);
-    
+
                 // dacă venim din CarPage și avem date preselectate, le setăm
                 if (prefilled.brand && prefilled.model && prefilled.year) {
                     setBrand1(prefilled.brand);
@@ -43,8 +45,27 @@ const ComparePage = () => {
                 }
             })
             .catch(err => console.error("Error fetching cars:", err));
+
+        fetch("http://localhost:8081/api/users/me", {
+            credentials: "include"
+        })
+            .then(res => res.text())
+            .then(text => {
+                setIsLoggedIn(text.startsWith("Logged in as:"));
+            })
+            .catch(err => console.error("Session check error:", err));
     }, [prefilled.brand, prefilled.model, prefilled.year]);
-    
+
+    const handleLogout = () => {
+        fetch("http://localhost:8081/api/users/logout", {
+            method: "POST",
+            credentials: "include"
+        }).then(() => {
+            setIsLoggedIn(false);
+            window.location.reload();
+        });
+    };
+
 
     const getBrands = () => {
         return [...new Set(allCars.map(car => car.brand))];
@@ -84,8 +105,14 @@ const ComparePage = () => {
                     />
                 </div>
                 <div className="auth-buttons">
-                    <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
-                    <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                    {isLoggedIn ? (
+                        <button className="auth-btn" onClick={handleLogout}>Logout</button>
+                    ) : (
+                        <>
+                            <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
+                            <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+                        </>
+                    )}
                 </div>
             </header>
 

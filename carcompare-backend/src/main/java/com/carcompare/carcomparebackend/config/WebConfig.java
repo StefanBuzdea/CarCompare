@@ -12,6 +12,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/**") // Permite toate endpoint-urile
                 .allowedOrigins("http://localhost:3000") // Permite cereri doar de la frontend-ul React
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Permite metodele HTTP specificate
-                .allowedHeaders("*"); // Permite toate header-ele
+                .allowedHeaders("*") // Permite toate header-ele
+                .allowCredentials(true);
     }
 }

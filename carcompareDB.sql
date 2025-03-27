@@ -84,3 +84,25 @@ ALTER TABLE Car_Without_Duplicates RENAME TO Car;
 SELECT * FROM Car LIMIT 300;
 -- SELECT image_urls FROM Car LIMIT 10; 
 
+
+-- Tabel pentru utilizatori
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+);
+
+SELECT * FROM users;
+
+
+
+CREATE TABLE password_reset_tokens (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(100) NOT NULL,
+    token VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+SELECT * FROM password_reset_tokens;
+
