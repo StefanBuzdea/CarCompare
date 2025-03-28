@@ -164,6 +164,14 @@ const HomePage = () => {
                         <button className="findByImage-btn" onClick={() => window.location.href = '/findcarbyimage'}>Find Car by Image</button>
                     </div>
                 </div>
+
+                {isLoggedIn && (
+                    <div className="home-contact-button-wrapper">
+                        <button className="home-contact-btn" onClick={() => navigate('/contact')}>Contact Us</button>
+                    </div>
+                )}
+
+
             </main>
         </div>
     );

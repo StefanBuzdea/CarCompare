@@ -1,7 +1,9 @@
 package com.carcompare.carcomparebackend.controller;
 
+import com.carcompare.carcomparebackend.model.ContactMessage;
 import com.carcompare.carcomparebackend.model.PasswordResetToken;
 import com.carcompare.carcomparebackend.model.User;
+import com.carcompare.carcomparebackend.repository.ContactMessageRepository;
 import com.carcompare.carcomparebackend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCrypt;
@@ -27,6 +29,9 @@ public class UserController {
 
     @Autowired
     private EmailService emailService;
+
+    @Autowired
+    private ContactMessageRepository contactMessageRepository;
 
     @PostMapping("/signup")
     public String registerUser(@RequestBody User user, HttpSession session) {
@@ -132,5 +137,18 @@ public class UserController {
         return "Password successfully reset!";
     }
 
+    @PostMapping("/contact")
+    public String submitContactMessage(@RequestBody ContactMessage contactMessage, HttpSession session) {
+        Object userId = session.getAttribute("userId");
+        Object username = session.getAttribute("username");
+
+        if (userId != null && username != null) {
+            contactMessage.setUserId((Integer) userId);
+            contactMessage.setUsername(username.toString());
+        }
+
+        contactMessageRepository.save(contactMessage);
+        return "Your message was sent successfully!";
+    }
 
 }

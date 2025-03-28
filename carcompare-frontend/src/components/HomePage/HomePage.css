@@ -264,6 +264,29 @@ body {
 }
 
 
+.home-contact-button-wrapper {
+    margin-top: 4vh;
+    margin-bottom: 6vh;
+    text-align: center;
+}
+
+.home-contact-btn {
+    background-color: #005691;
+    color: white;
+    border: none;
+    padding: 1vh 2vw;
+    font-size: 1.1vw;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.home-contact-btn:hover {
+    background-color: #004A7C;
+}
+
+
 /* Laptop and Small Desktop (1024px to 1366px) */
 @media (min-width: 1024px) and (max-width: 1366px) {
 
@@ -358,6 +381,13 @@ body {
         bottom: 3.4vh;
         /* Spațiu de jos */
     }
+
+    .home-contact-btn {
+        padding: 0.8vw 1vw;
+        font-size: 1.2vw;
+        border-radius: 0.3rem;
+    }
+
 }
 
 /* Tablet (768px to 1023px) */
@@ -455,6 +485,13 @@ body {
         bottom: 3.6vh;
         /* Spațiu de jos */
     }
+
+    .home-contact-btn {
+        padding: 1.2vw 1.3vw;
+        font-size: 1.4vw;
+        border-radius: 0.3rem;
+    }
+
 }
 
 /* Mobile (max-width: 767px) */
@@ -563,4 +600,11 @@ body {
         bottom: 4vh;
         /* Spațiu de jos */
     }
+
+    .home-contact-btn {
+        padding: 1.8vw 2vw;
+        font-size: 2.8vw;
+        border-radius: 0.3rem;
+    }
+
 }
