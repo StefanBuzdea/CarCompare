@@ -1,10 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ForgotPassword.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const ForgotPassword = () => {
     const [email, setEmail] = useState("");
+
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const checkSession = async () => {
+            const res = await fetch("http://localhost:8081/api/users/session-info", {
+                credentials: "include"
+            });
+            const data = await res.json();
+    
+            if (data.username) {
+                alert("You are already logged in.");
+                navigate("/");
+            }
+        };
+    
+        checkSession();
+    }, [navigate]);
+    
 
     const handleSubmit = async (e) => {
         e.preventDefault();

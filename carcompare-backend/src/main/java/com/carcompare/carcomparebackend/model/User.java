@@ -18,6 +18,10 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
+    @Column(name = "is_admin")
+    private boolean isAdmin = false;
+
+
     // Getters and setters
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
@@ -30,4 +34,13 @@ public class User {
 
     public String getPasswordHash() { return passwordHash; }
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean isAdmin) {
+        this.isAdmin = isAdmin;
+    }
+
 }

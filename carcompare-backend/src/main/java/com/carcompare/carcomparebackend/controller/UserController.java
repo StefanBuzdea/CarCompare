@@ -13,6 +13,7 @@ import com.carcompare.carcomparebackend.repository.PasswordResetTokenRepository;
 import com.carcompare.carcomparebackend.service.EmailService;
 
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -32,6 +33,16 @@ public class UserController {
 
     @Autowired
     private ContactMessageRepository contactMessageRepository;
+
+    @GetMapping("/session-info")
+    public Map<String, Object> getSessionInfo(HttpSession session) {
+        Map<String, Object> sessionData = new HashMap<>();
+        sessionData.put("userId", session.getAttribute("userId"));
+        sessionData.put("username", session.getAttribute("username"));
+        sessionData.put("isAdmin", session.getAttribute("isAdmin"));
+        return sessionData;
+    }
+
 
     @PostMapping("/signup")
     public String registerUser(@RequestBody User user, HttpSession session) {
@@ -56,6 +67,7 @@ public class UserController {
                     if (BCrypt.checkpw(loginRequest.getPasswordHash(), user.getPasswordHash())) {
                         session.setAttribute("userId", user.getId());
                         session.setAttribute("username", user.getUsername());
+                        session.setAttribute("isAdmin", user.isAdmin());
                         return "Login successful!";
                     } else {
                         return "Invalid credentials!";

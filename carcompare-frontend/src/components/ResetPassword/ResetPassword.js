@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ResetPassword.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
@@ -10,8 +10,36 @@ const ResetPassword = () => {
     const navigate = useNavigate();
     const token = new URLSearchParams(location.search).get("token");
 
+    useEffect(() => {
+        const checkSession = async () => {
+            const res = await fetch("http://localhost:8081/api/users/session-info", {
+                credentials: "include"
+            });
+            const data = await res.json();
+    
+            if (data.username) {
+                alert("You are already logged in.");
+                navigate("/");
+            }
+        };
+    
+        checkSession();
+    }, [navigate]);
+    
+
+    const validatePassword = (password) => {
+        const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\\[\]{};':"|,.<>/?]).{8,}$/;
+        return regex.test(password);
+    };    
+
     const handleReset = async (e) => {
         e.preventDefault();
+
+        if (!validatePassword(newPass)) {
+            alert("Password must be at least 8 characters and include at least one uppercase letter, one digit, and one special character.");
+            return;
+        }    
+
         if (newPass !== confirmPass) {
             alert("Passwords do not match!");
             return;

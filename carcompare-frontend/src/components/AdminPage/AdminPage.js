@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './AdminPage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
@@ -25,6 +25,30 @@ const AdminPage = () => {
 
     const navigate = useNavigate();
 
+    const [allowed, setAllowed] = useState(false);
+
+    useEffect(() => {
+        const checkSession = async () => {
+            try {
+                const res = await fetch("http://localhost:8081/api/users/session-info", {
+                    credentials: "include",
+                });
+                const data = await res.json();
+                if (!data.username || data.isAdmin !== true) {
+                    alert("You don't have access to this page.");
+                    navigate("/");
+                } else {
+                    setAllowed(true);
+                }
+            } catch (err) {
+                console.error("Error checking session", err);
+                navigate("/");
+            }
+        };
+        checkSession();
+    }, [navigate]);
+    
+
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
@@ -50,6 +74,10 @@ const AdminPage = () => {
             setShowPopup(false);
         }
     };
+
+
+    if (!allowed) return null;
+
 
     return (
         <div className="admin-page">

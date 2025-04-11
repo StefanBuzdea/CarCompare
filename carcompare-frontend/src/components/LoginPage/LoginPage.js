@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './LoginPage.css';
 import { Link, useNavigate } from 'react-router-dom';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
@@ -7,6 +7,23 @@ const LoginPage = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const checkSession = async () => {
+            const res = await fetch("http://localhost:8081/api/users/session-info", {
+                credentials: "include"
+            });
+            const data = await res.json();
+    
+            if (data.username) {
+                alert("You are already logged in.");
+                navigate("/");
+            }
+        };
+    
+        checkSession();
+    }, [navigate]);
+    
 
     const handleLogin = async (e) => {
         e.preventDefault();

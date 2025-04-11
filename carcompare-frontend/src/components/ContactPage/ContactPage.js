@@ -1,11 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ContactPage.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const ContactPage = () => {
+    const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
+
+    const [allowed, setAllowed] = useState(false);
+
+    useEffect(() => {
+    const checkSession = async () => {
+        try {
+            const res = await fetch("http://localhost:8081/api/users/session-info", {
+                credentials: "include",
+            });
+            const data = await res.json();
+            if (!data.username) {
+                alert("You must be logged in to access this page.");
+                navigate("/");
+            } else {
+                setAllowed(true);
+            }
+        } catch (err) {
+            console.error("Error checking session", err);
+            navigate("/");
+        }
+    };
+    checkSession();
+}, [navigate]);
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -23,6 +48,10 @@ const ContactPage = () => {
         setEmail("");
     };
 
+
+    if (!allowed) return null;
+
+    
     return (
         <div className="contact-page">
             <Link to="/">

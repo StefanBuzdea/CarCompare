@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './SignupPage.css';
 import { Link } from 'react-router-dom';
@@ -13,8 +13,36 @@ const SignUpPage = () => {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [message, setMessage] = useState("");
 
+    useEffect(() => {
+        const checkSession = async () => {
+            const res = await fetch("http://localhost:8081/api/users/session-info", {
+                credentials: "include"
+            });
+            const data = await res.json();
+    
+            if (data.username) {
+                alert("You are already logged in.");
+                navigate("/");
+            }
+        };
+    
+        checkSession();
+    }, [navigate]);
+    
+
+    const validatePassword = (password) => {
+        const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\\[\]{};':"|,.<>/?]).{8,}$/;
+        return regex.test(password);
+    };    
+    
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!validatePassword(password)) {
+            setMessage("Password must be at least 8 characters and include at least one uppercase letter, one digit, and one special character.");
+            return;
+        }
     
         if (password !== confirmPassword) {
             setMessage("Passwords do not match!");
