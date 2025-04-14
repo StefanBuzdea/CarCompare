@@ -20,6 +20,7 @@ const CarPage = () => {
     const { id } = useParams();
     const [car, setCar] = useState(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
         fetch(`http://localhost:8081/api/cars/${id}`)
@@ -35,6 +36,11 @@ const CarPage = () => {
                 setIsLoggedIn(text.startsWith("Logged in as:"));
             })
             .catch(err => console.error("Session check error:", err));
+
+        fetch(`http://localhost:8081/api/reviews/by-car/${id}`)
+            .then(res => res.json())
+            .then(data => setReviews(data))
+            .catch(err => console.error("Error fetching reviews:", err));
     }, [id]);
 
     const handleLogout = () => {
@@ -145,17 +151,28 @@ const CarPage = () => {
                         </div>
                     </div>
                 </div>
-                {/* <section className="cp-user-reviews">
+                <section className="cp-user-reviews">
                     <h3>User Reviews</h3>
-                    <div className="cp-reviews">
-                        {car.reviews.map((review, index) => (
-                            <div key={index} className="cp-review">
-                                <p>Rating: {review.rating} / 5</p>
-                                <p><strong>{review.username}:</strong> {review.comment}</p>
-                            </div>
-                        ))}
-                    </div>
-                </section> */}
+                    {reviews.length === 0 ? (
+                        <p className="cp-no-reviews">No reviews yet for this car.</p>
+                    ) : (
+                        <div className="cp-reviews">
+                            {reviews.map((review) => (
+                                <div key={review.id} className="cp-review">
+                                    <div className="cp-review-header">
+                                        <strong>{review.username}</strong>
+                                        <span className="cp-review-date">{new Date(review.createdAt).toLocaleString()}</span>
+                                    </div>
+                                    <p className="cp-review-text">{review.review}</p>
+                                    <div className="cp-review-votes">
+                                        👍 {review.upvotes} &nbsp; 👎 {review.downvotes}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </section>
+
             </main>
         </div>
     );

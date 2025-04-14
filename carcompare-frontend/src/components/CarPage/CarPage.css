@@ -179,6 +179,27 @@
     box-shadow: 0 0.3rem 1rem rgba(0, 86, 145, 0.3);
 }
 
+.cp-review-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8vw;
+    color: #444;
+    margin-bottom: 0.4vh;
+}
+
+/* Textul din review */
+.cp-review-text {
+    margin: 0.5vh 0;
+    font-size: 0.95vw;
+    color: #222;
+}
+
+/* Secțiunea cu upvotes/downvotes */
+.cp-review-votes {
+    font-size: 0.8vw;
+    color: #666;
+}
+
 /* Laptop and Small Desktop (1024px to 1366px) */
 @media (min-width: 1024px) and (max-width: 1366px) {
     /* Main Content */
