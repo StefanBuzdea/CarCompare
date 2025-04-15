@@ -182,15 +182,20 @@
 .cp-review-header {
     display: flex;
     justify-content: space-between;
-    font-size: 0.8vw;
+    font-size: 0.9vw;
     color: #444;
     margin-bottom: 0.4vh;
+}
+
+
+.cp-review-date {
+    font-size: 0.8vw;
 }
 
 /* Textul din review */
 .cp-review-text {
     margin: 0.5vh 0;
-    font-size: 0.95vw;
+    font-size: 1vw;
     color: #222;
 }
 
@@ -270,6 +275,7 @@
         width: 100%;
         margin-top: 10vh;
         margin-bottom: 5vh;
+        max-width: 1000px;
     }
 
     .cp-user-reviews h3 {
@@ -286,6 +292,28 @@
         border-radius: 0.7rem;
         font-size: 1.3vw;
     }
+
+    .cp-review-header {
+        font-size: 1.2vw;
+        margin-bottom: 0.6vh;
+    }
+    
+    
+    .cp-review-date {
+        font-size: 1.1vw;
+    }
+    
+    /* Textul din review */
+    .cp-review-text {
+        margin: 0.8vh 0;
+        font-size: 1.3vw;
+    }
+    
+    /* Secțiunea cu upvotes/downvotes */
+    .cp-review-votes {
+        font-size: 1.1vw;
+    }
+
 }
 
 /* Tablet (768px to 1023px) */
@@ -356,8 +384,8 @@
     /* Reviews Section */
     .cp-user-reviews {
         width: 100%;
-        margin-top: 10vh;
-        margin-bottom: 5vh;
+        margin: 10vh auto 5vh auto;
+        max-width: 740px;
     }
 
     .cp-user-reviews h3 {
@@ -373,6 +401,27 @@
         padding: 1.4vw;
         border-radius: 0.7rem;
         font-size: 1.7vw;
+    }
+
+    .cp-review-header {
+        font-size: 1.5vw;
+        margin-bottom: 1vh;
+    }
+    
+    
+    .cp-review-date {
+        font-size: 1.4vw;
+    }
+    
+    /* Textul din review */
+    .cp-review-text {
+        margin: 1.2vh 0;
+        font-size: 1.8vw;
+    }
+    
+    /* Secțiunea cu upvotes/downvotes */
+    .cp-review-votes {
+        font-size: 1.4vw;
     }
 }
 
@@ -444,12 +493,10 @@
     /* Reviews Section */
     .cp-user-reviews {
         width: 100%;
-        margin-top: 10vh auto 5vh;
+        margin: 10vh auto 5vh auto;
         padding: 0 2vw;
         box-sizing: border-box;
-        margin-bottom: 5vh;
-        margin-left: 2vw;
-        margin-right: 2vw;
+        max-width: 480px;
     }
 
     .cp-user-reviews h3 {
@@ -468,4 +515,26 @@
         margin: 0 2vw;
         box-sizing: border-box;
     }
+
+    
+    .cp-review-header {
+        font-size: 2.7vw;
+    }
+    
+    
+    .cp-review-date {
+        font-size: 2.4vw;
+    }
+    
+    /* Textul din review */
+    .cp-review-text {
+        margin: 1.6vh 0;
+        font-size: 3vw;
+    }
+    
+    /* Secțiunea cu upvotes/downvotes */
+    .cp-review-votes {
+        font-size: 2.5vw;
+    }
+
 }
