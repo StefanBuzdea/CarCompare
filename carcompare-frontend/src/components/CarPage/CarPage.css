@@ -156,7 +156,6 @@
 }
 
 .cp-user-reviews h3 {
-    padding-left: 0.4vw;
     font-size: 1.4vw;
     color: #005691;
 }
@@ -173,6 +172,7 @@
     border-radius: 0.7rem;
     box-shadow: 0 0.2rem 0.7rem rgba(0, 0, 0, 0.1);
     font-size: 0.9vw;
+    position: relative;
 }
 
 .cp-review:hover {
@@ -205,8 +205,168 @@
     color: #666;
 }
 
+.cp-vote-box {
+    display: inline-block;
+    padding: 0.5vh 1vw;
+    margin-right: 0.8vw;
+    background-color: #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cp-vote-box:hover {
+    background-color: #d4e4f7;
+}
+
+.cp-vote-box.voted {
+    background-color: #005691;
+    color: white;
+}
+
+
+.cp-add-review-btn {
+    margin-bottom: 2vh;
+    padding: 0.6vh 1.2vw;
+    font-size: 1.2vw;
+    background-color: #005691;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cp-add-review-btn:hover {
+    background-color: #004A7C;
+    box-shadow: 0 0 10px rgba(0, 86, 145, 0.6);
+}
+
+.cp-review-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.cp-review-popup {
+    background: white;
+    padding: 2vw;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 80%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vh;
+}
+
+.cp-review-popup h4 {
+    text-align: center;
+    font-size: 2vw;
+}
+
+
+.cp-review-input {
+    height: 120px;
+    padding: 1vh;
+    font-size: 1rem;
+    resize: none;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.cp-review-submit {
+    background-color: #005691;
+    color: white;
+    padding: 0.8vh 1.6vw;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cp-review-submit:hover {
+    background-color: #004A7C;
+    box-shadow: 0 0 10px rgba(0, 86, 145, 0.6);
+}
+
+.cp-popup-close {
+    position: absolute;
+    top: 1vh;
+    right: 1vw;
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #888;
+}
+
+.cp-popup-close:hover {
+    color: #c75e5e;
+}
+
+.cp-review-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1vh;
+}
+
+
+.cp-review-actions {
+    margin-top: 1vh;
+    display: flex;
+    gap: 1vw;
+}
+
+.cp-review-edit,
+.cp-review-delete {
+    background-color: #eee;
+    border: none;
+    padding: 0.5vh 1vw;
+    font-size: 1vw;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.cp-review-edit:hover {
+    background-color: #d0e6ff;
+}
+
+.cp-review-delete:hover {
+    background-color: #ffd4d4;
+}
+
+.cp-admin-delete-review {
+    position: absolute;
+    top: 1.6vh;
+    right: 12vw;
+    background: transparent;
+    border: none;
+    font-size: 1vw;
+    color: #c0392b;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.cp-admin-delete-review:hover {
+    transform: scale(1.2);
+    color: #e74c3c;
+}
+
+
+
 /* Laptop and Small Desktop (1024px to 1366px) */
 @media (min-width: 1024px) and (max-width: 1366px) {
+
     /* Main Content */
     .cp-car-content {
         width: 100%;
@@ -279,7 +439,6 @@
     }
 
     .cp-user-reviews h3 {
-        padding-left: 0.4vw;
         font-size: 1.8vw;
     }
 
@@ -297,27 +456,33 @@
         font-size: 1.2vw;
         margin-bottom: 0.6vh;
     }
-    
-    
+
+
     .cp-review-date {
         font-size: 1.1vw;
     }
-    
+
     /* Textul din review */
     .cp-review-text {
         margin: 0.8vh 0;
         font-size: 1.3vw;
     }
-    
+
     /* Secțiunea cu upvotes/downvotes */
     .cp-review-votes {
         font-size: 1.1vw;
+    }
+
+    .cp-review-edit,
+    .cp-review-delete {
+        font-size: 1.2vw;
     }
 
 }
 
 /* Tablet (768px to 1023px) */
 @media (min-width: 768px) and (max-width: 1023px) {
+
     /* Main Content */
     .cp-car-content {
         width: 100%;
@@ -389,7 +554,6 @@
     }
 
     .cp-user-reviews h3 {
-        padding-left: 0.4vw;
         font-size: 2.2vw;
     }
 
@@ -407,26 +571,43 @@
         font-size: 1.5vw;
         margin-bottom: 1vh;
     }
-    
-    
+
+
     .cp-review-date {
         font-size: 1.4vw;
     }
-    
+
     /* Textul din review */
     .cp-review-text {
         margin: 1.2vh 0;
         font-size: 1.8vw;
     }
-    
+
     /* Secțiunea cu upvotes/downvotes */
     .cp-review-votes {
         font-size: 1.4vw;
+    }
+
+    .cp-add-review-btn {
+        margin-bottom: 2.2vh;
+        font-size: 1.7vw;
+    }
+
+    .cp-review-edit,
+    .cp-review-delete {
+        font-size: 1.5vw;
+    }
+
+    .cp-admin-delete-review {
+        top: 1.2vh;
+        right: 16vw;
+        font-size: 1.6vw;
     }
 }
 
 /* Mobile (max-width: 767px) */
 @media (max-width: 767px) {
+
     /* Main Content */
     .cp-car-content {
         width: 100%;
@@ -500,7 +681,6 @@
     }
 
     .cp-user-reviews h3 {
-        padding-left: 0.8vw;
         font-size: 3vw;
     }
 
@@ -516,25 +696,44 @@
         box-sizing: border-box;
     }
 
-    
+
     .cp-review-header {
         font-size: 2.7vw;
     }
-    
-    
+
+
     .cp-review-date {
         font-size: 2.4vw;
     }
-    
+
     /* Textul din review */
     .cp-review-text {
         margin: 1.6vh 0;
         font-size: 3vw;
     }
-    
+
     /* Secțiunea cu upvotes/downvotes */
     .cp-review-votes {
         font-size: 2.5vw;
     }
 
+    .cp-add-review-btn {
+        margin-bottom: 2.8vh;
+        font-size: 2.4vw;
+    }
+
+    .cp-review-popup h4 {
+        font-size: 3vw;
+    }
+
+    .cp-review-edit,
+    .cp-review-delete {
+        font-size: 2.4vw;
+    }
+
+    .cp-admin-delete-review {
+        top: 0.4vh;
+        right: 26vw;
+        font-size: 3vw;
+    }
 }

@@ -268,6 +268,18 @@ VALUES
 (655, 10, 'Ana_joy', 'It’s a beautiful car, no doubt, but I’m not convinced about the long-term reliability. I’ve heard a few complaints about electronics malfunctioning after a few years of use.', 45, 22);
 
 
+CREATE TABLE review_votes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    review_id INT NOT NULL,
+    vote_type ENUM('upvote', 'downvote'),
+    UNIQUE (user_id, review_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE
+);
+
+
+
 CREATE TABLE contact (
     id SERIAL PRIMARY KEY,
     user_id INTEGER,
