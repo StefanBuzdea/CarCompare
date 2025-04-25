@@ -266,7 +266,31 @@ const CarPage = () => {
                                 Compare With Another Car
                             </button>
 
+
                         </div>
+
+                        {isAdmin && (
+                                <button
+                                    className="cp-delete-car-btn"
+                                    onClick={() => {
+                                        const confirmDelete = window.confirm("Are you sure you want to delete this car permanently?");
+                                        if (confirmDelete) {
+                                            fetch(`http://localhost:8081/api/cars/delete/${id}`, {
+                                                method: "DELETE",
+                                                credentials: "include",
+                                            })
+                                                .then(res => res.text())
+                                                .then(msg => {
+                                                    alert(msg);
+                                                    window.location.href = "/"; // redirecționează la homepage
+                                                })
+                                                .catch(err => console.error("Delete car error:", err));
+                                        }
+                                    }}
+                                >
+                                    Delete Car
+                                </button>
+                            )}
                     </div>
 
                     <div className="cp-car-info-section">

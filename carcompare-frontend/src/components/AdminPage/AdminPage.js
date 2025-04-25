@@ -9,22 +9,23 @@ const AdminPage = () => {
         productionYear: '',
         brand: '',
         model: '',
-        engineSpecs: '',
+        engineSpecsTitle: '',
         cylinders: '',
         displacement: '',
         power: '',
         torque: '',
         fuel: '',
-        driveType: '',
-        gearbox: '',
+        topSpeed: '',
+        unladenWeight: '',
         length: '',
         width: '',
         height: '',
-        images: []
+        driveType: '',
+        gearbox: '',
+        imageUrls: ''
     });
 
     const navigate = useNavigate();
-
     const [allowed, setAllowed] = useState(false);
 
     useEffect(() => {
@@ -47,37 +48,62 @@ const AdminPage = () => {
         };
         checkSession();
     }, [navigate]);
-    
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
 
-    const handleImageUpload = (e) => {
-        const files = Array.from(e.target.files);
-        setFormData({ ...formData, images: [...formData.images, ...files] });
-    };
-
-    const removeImage = (index) => {
-        const updatedImages = formData.images.filter((_, i) => i !== index);
-        setFormData({ ...formData, images: updatedImages });
-    };
-
     const isFormValid = Object.values(formData).every(value =>
         Array.isArray(value) ? value.length > 0 : value.trim() !== ''
     );
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (isFormValid) {
-            console.log("Car added:", formData);
-            setShowPopup(false);
+            try {
+                const payload = {
+                    brand: formData.brand,
+                    model: formData.model,
+                    productionYears: formData.productionYear,
+                    fromYear: parseInt(formData.productionYear),
+                    toYear: parseInt(formData.productionYear),
+                    engineSpecsTitle: formData.engineSpecsTitle,
+                    cylinders: formData.cylinders,
+                    displacement: formData.displacement,
+                    power: formData.power,
+                    torque: formData.torque,
+                    fuel: formData.fuel,
+                    topSpeed: formData.topSpeed,
+                    unladenWeight: formData.unladenWeight,
+                    length: formData.length,
+                    width: formData.width,
+                    height: formData.height,
+                    driveType: formData.driveType,
+                    gearbox: formData.gearbox,
+                    imageUrls: formData.imageUrls,
+                    title: `${formData.brand} ${formData.model} ${formData.productionYear}`
+                };
+
+                const response = await fetch("http://localhost:8081/api/cars/add", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify(payload)
+                });
+
+                const message = await response.text();
+                alert(message);
+                setShowPopup(false);
+                window.location.reload();
+            } catch (err) {
+                console.error("Error adding car", err);
+            }
         }
     };
 
-
     if (!allowed) return null;
-
 
     return (
         <div className="admin-page">
@@ -97,27 +123,28 @@ const AdminPage = () => {
                     <div className="ap-popup-content">
                         <h2>Add a Car</h2>
                         <div className="form-group">
-                            <label>Upload Images</label>
-                            <input type="file" multiple accept="image/*" onChange={handleImageUpload} />
-                            <div className="ap-image-preview">
-                                {formData.images.map((image, index) => (
-                                    <div key={index} className="ap-image-container">
-                                        <img src={URL.createObjectURL(image)} alt="Car" className="ap-preview-img" />
-                                        <button className="ap-remove-img-btn" onClick={() => removeImage(index)}>X</button>
-                                    </div>
-                                ))}
-                            </div>
+                            <label>Image URLs (comma-separated)</label>
+                            <textarea
+                                name="imageUrls"
+                                value={formData.imageUrls}
+                                onChange={handleInputChange}
+                                placeholder="https://link1.jpg, https://link2.jpg"
+                                rows="4"
+                                style={{ resize: "vertical" }}
+                            />
                         </div>
+
                         {[
-                            "ProductionYear", "Brand", "Model", "Engine Specs", "Cylinders", "Displacement",
-                            "Power", "Torque", "Fuel", "DriveType", "Gearbox", "Length", "Width", "Height"
-                        ].map(field => (
+                            "productionYear", "brand", "model", "engineSpecsTitle", "cylinders", "displacement",
+                            "power", "torque", "fuel", "topSpeed", "unladenWeight", "length",
+                            "width", "height", "driveType", "gearbox"
+                        ].map((field) => (
                             <div className="form-group" key={field}>
                                 <label>{field.replace(/([A-Z])/g, ' $1').trim()}</label>
                                 <input
                                     type="text"
                                     name={field}
-                                    value={formData[field]}
+                                    value={formData[field] || ''}
                                     onChange={handleInputChange}
                                     required
                                 />

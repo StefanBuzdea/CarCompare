@@ -65,6 +65,24 @@
     box-shadow: 0 0 10px rgba(0, 86, 145, 0.6);
 }
 
+.cp-delete-car-btn {
+    padding: 1.2vh 2vw;
+    font-size: 1.1vw;
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    margin-top: 5vh;
+    transition: background-color 0.2s;
+}
+
+.cp-delete-car-btn:hover {
+    background-color: #5d1f18;
+    box-shadow: 0 0 10px rgba(192, 57, 43, 0.5);
+}
+
+
 /* Car Images */
 .cp-image-container {
     position: relative;
@@ -512,7 +530,7 @@
         padding: 1.5vh 3vw;
         font-size: 2vw;
         border-radius: 0.5rem;
-        margin-bottom: 10vh;
+        margin-bottom: 5vh;
     }
 
     .cp-car-image {
@@ -603,6 +621,11 @@
         right: 16vw;
         font-size: 1.6vw;
     }
+
+    .cp-delete-car-btn {
+        font-size: 2vw;
+        margin-top: 0vh;
+    }
 }
 
 /* Mobile (max-width: 767px) */
@@ -637,7 +660,7 @@
         padding: 1.5vh 3vw;
         font-size: 2.8vw;
         border-radius: 0.5rem;
-        margin-bottom: 6vh;
+        margin-bottom: 4vh;
     }
 
     .cp-car-image {
@@ -735,5 +758,10 @@
         top: 0.4vh;
         right: 26vw;
         font-size: 3vw;
+    }
+
+    .cp-delete-car-btn {
+        font-size: 2.8vw;
+        margin-top: 0vh;
     }
 }

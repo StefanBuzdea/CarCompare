@@ -145,6 +145,23 @@ public class CarController {
 //            .orElseGet(() -> ResponseEntity.notFound().build());
 //    }
 
+    @PostMapping("/add")
+    public ResponseEntity<String> addCar(@RequestBody Car newCar) {
+        carRepository.save(newCar);
+        return ResponseEntity.ok("Car added successfully");
+    }
+
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteCar(@PathVariable int id) {
+        if (!carRepository.existsById(id)) {
+            return ResponseEntity.status(404).body("Car not found");
+        }
+
+        carRepository.deleteById(id);
+        return ResponseEntity.ok("Car deleted successfully");
+    }
+
 
 
 }

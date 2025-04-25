@@ -71,42 +71,6 @@
     align-items: center;
 }
 
-.ap-image-preview {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 1vh;
-}
-
-.ap-image-container {
-    position: relative;
-    margin-right: 1vw;
-    margin-bottom: 1vh;
-}
-
-.ap-preview-img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
-
-.ap-remove-img-btn {
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    background: red;
-    color: white;
-    border: none;
-    font-size: 12px;
-    cursor: pointer;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
 .ap-popup-content {
     background: white;
@@ -163,10 +127,6 @@
         border-radius: 5px;
         margin-bottom: 1vh;
     }
-    .ap-preview-img {
-        width: 70px;
-        height: 70px;
-    }
     .ap-popup-content {
         border-radius: 0.6vw;
     }
@@ -181,10 +141,6 @@
     }
     .ap-admin-btn {
         font-size: 1.8vw;
-    }
-    .ap-preview-img {
-        width: 65px;
-        height: 65px;
     }
     .ap-popup-content {
         border-radius: 0.4vw;
@@ -204,10 +160,6 @@
     }
     .ap-admin-btn {
         font-size: 2.4vw;
-    }
-    .ap-preview-img {
-        width: 60px;
-        height: 60px;
     }
     .ap-popup-content {
         border-radius: 0.4vw;
