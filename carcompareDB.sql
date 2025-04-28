@@ -81,7 +81,7 @@ ALTER TABLE Car_Without_Duplicates RENAME TO Car;
 
  
 
-SELECT * FROM Car LIMIT 1000;
+SELECT * FROM Car LIMIT 4000;
 -- SELECT image_urls FROM Car LIMIT 10; 
 
 

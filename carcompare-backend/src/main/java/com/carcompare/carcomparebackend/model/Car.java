@@ -405,16 +405,17 @@ public class Car {
             return "N/A";
         }
 
-        // Expresie regulată pentru a găsi prima valoare cu "HP"
-        Pattern pattern = Pattern.compile("(\\d+ HP)");
+        // Expresie regulată case-insensitive pentru a găsi prima valoare cu "HP"
+        Pattern pattern = Pattern.compile("(\\d+)\\s*[hH][pP]");
         Matcher matcher = pattern.matcher(power);
 
         if (matcher.find()) {
-            return matcher.group(1); // Returnează doar prima valoare de tip "350 HP"
+            return matcher.group(1) + " HP"; // Normalizăm ca "300 HP"
         }
 
         return "N/A"; // Dacă nu găsește nimic, returnează "N/A"
     }
+
 
     public String getFuel() {
         return fuel;
