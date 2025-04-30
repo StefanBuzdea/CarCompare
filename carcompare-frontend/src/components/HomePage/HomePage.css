@@ -280,9 +280,26 @@ body {
     cursor: pointer;
     font-weight: bold;
     transition: background-color 0.3s ease;
+    margin-right: 1vw;
 }
 
 .home-contact-btn:hover {
+    background-color: #004A7C;
+}
+
+.home-admin-btn {
+    background-color: #005691;
+    color: white;
+    border: none;
+    padding: 1vh 2vw;
+    font-size: 1.1vw;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.home-admin-btn:hover {
     background-color: #004A7C;
 }
 
@@ -388,6 +405,12 @@ body {
         border-radius: 0.3rem;
     }
 
+    .home-admin-btn {
+        padding: 0.8vw 1vw;
+        font-size: 1.2vw;
+        border-radius: 0.3rem;
+    }
+
 }
 
 /* Tablet (768px to 1023px) */
@@ -487,6 +510,12 @@ body {
     }
 
     .home-contact-btn {
+        padding: 1.2vw 1.3vw;
+        font-size: 1.4vw;
+        border-radius: 0.3rem;
+    }
+
+    .home-admin-btn {
         padding: 1.2vw 1.3vw;
         font-size: 1.4vw;
         border-radius: 0.3rem;
@@ -602,6 +631,13 @@ body {
     }
 
     .home-contact-btn {
+        padding: 1.8vw 2vw;
+        font-size: 2.8vw;
+        border-radius: 0.3rem;
+        margin-right: 2.6vw;
+    }
+
+    .home-admin-btn {
         padding: 1.8vw 2vw;
         font-size: 2.8vw;
         border-radius: 0.3rem;

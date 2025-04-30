@@ -8,7 +8,7 @@ const HomePage = () => {
     const [searchQuery, setSearchQuery] = useState("");
 
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-
+    const [isAdmin, setIsAdmin] = useState(false);
 
     const [brands, setBrands] = useState([]);
     const [models, setModels] = useState([]);
@@ -31,6 +31,7 @@ const HomePage = () => {
             })
             .catch(error => console.error("Error fetching filter options:", error));
 
+        // Fetch pentru login (ca pana acum, cu text)
         fetch("http://localhost:8081/api/users/me", {
             credentials: "include"
         })
@@ -40,6 +41,23 @@ const HomePage = () => {
             })
             .catch(err => console.error("Session check error:", err));
 
+        // Fetch separat pentru admin
+        fetch("http://localhost:8081/api/users/session-info", {
+            credentials: "include"
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.isAdmin === true) {
+                    setIsAdmin(true);
+                } else {
+                    setIsAdmin(false);
+                }
+            })
+            .catch(err => {
+                console.error("Admin check error:", err);
+                setIsAdmin(false);
+            });
+
     }, []);
 
     const handleLogout = () => {
@@ -48,10 +66,10 @@ const HomePage = () => {
             credentials: "include"
         }).then(() => {
             setIsLoggedIn(false);
+            setIsAdmin(false);
             window.location.reload();
         });
     };
-
 
     const handleSearch = (e) => {
         if (e.key === "Enter" && searchQuery.trim() !== "") {
@@ -147,7 +165,6 @@ const HomePage = () => {
                         ))}
                     </select>
                 </div>
-
             </section>
 
             <button className="apply-filters-btn" onClick={applyFilters}>Apply Filters</button>
@@ -168,11 +185,12 @@ const HomePage = () => {
 
                 {isLoggedIn && (
                     <div className="home-contact-button-wrapper">
-                        <button className="home-contact-btn" onClick={() => navigate('/contact')}>Contact Us</button>
+                        <button className="home-contact-btn" onClick={() => navigate('/contact')}>Contact</button>
+                        {isAdmin && (
+                            <button className="home-admin-btn" onClick={() => navigate('/adminpage')}>Admin</button>
+                        )}
                     </div>
                 )}
-
-
             </main>
         </div>
     );
