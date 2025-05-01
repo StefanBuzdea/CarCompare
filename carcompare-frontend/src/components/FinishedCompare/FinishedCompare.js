@@ -22,12 +22,32 @@ const FinishedCompare = () => {
 
     const [cars, setCars] = useState([null, null]);
 
+    const [keywordsCar1, setKeywordsCar1] = useState([]);
+    const [keywordsCar2, setKeywordsCar2] = useState([]);
+    const [reviewComparisonError, setReviewComparisonError] = useState("");
+    const [reviewComparisonText, setReviewComparisonText] = useState("");
+
+
+
     useEffect(() => {
         if (car1Id && car2Id) {
             Promise.all([
                 fetch(`http://localhost:8081/api/cars/${car1Id}`).then(res => res.json()),
                 fetch(`http://localhost:8081/api/cars/${car2Id}`).then(res => res.json())
             ]).then(setCars);
+
+            // Adăugăm extragerea review insights
+            Promise.all([
+                fetch(`http://localhost:8081/api/reviews/review-insights/${car1Id}`).then(res => res.json()),
+                fetch(`http://localhost:8081/api/reviews/review-insights/${car2Id}`).then(res => res.json())
+            ]).then(([insights1, insights2]) => {
+                if (insights1.status === "ok") setKeywordsCar1(insights1.keywords);
+                if (insights2.status === "ok") setKeywordsCar2(insights2.keywords);
+
+                if (insights1.status !== "ok" || insights2.status !== "ok") {
+                    setReviewComparisonError("Cannot compare on User Reviews. Insufficient reviews.");
+                }
+            });
         }
 
         fetch("http://localhost:8081/api/users/me", {
@@ -38,8 +58,35 @@ const FinishedCompare = () => {
                 setIsLoggedIn(text.startsWith("Logged in as:"));
             })
             .catch(err => console.error("Session check error:", err));
-
     }, [car1Id, car2Id]);
+
+    useEffect(() => {
+        if (
+            cars[0] && cars[1] &&
+            keywordsCar1.length > 0 && keywordsCar2.length > 0
+        ) {
+            fetch("http://localhost:8081/api/ai/compare-reviews", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    brand1: cars[0].brand,
+                    model1: cars[0].model,
+                    keywords1: keywordsCar1,
+                    brand2: cars[1].brand,
+                    model2: cars[1].model,
+                    keywords2: keywordsCar2,
+                }),
+            })
+                .then(res => res.json())
+                .then(data => setReviewComparisonText(data.comparison))
+                .catch(err => {
+                    console.error("AI generation failed:", err);
+                    setReviewComparisonText("Could not generate comparison.");
+                });
+        }
+    }, [cars, keywordsCar1, keywordsCar2]);
+
+
 
     const handleLogout = () => {
         fetch("http://localhost:8081/api/users/logout", {
@@ -109,12 +156,16 @@ const FinishedCompare = () => {
                         {/* User Review Section - STATIC TEXT */}
                         <section className="fin-user-review">
                             <h2>Based on User Review</h2>
-                            <p>
-                                The {cars[0].model} is a luxurious grand touring vehicle, delivering a strong performance
-                                with its {cars[0].engineSpecsTitle} and {cars[0].power}. In contrast, the {cars[1].model} offers modern tech,
-                                comfort, and an efficient {cars[1].engineSpecsTitle} with {cars[1].power}.
-                            </p>
+                            {reviewComparisonError ? (
+                                <p>{reviewComparisonError}</p>
+                            ) : reviewComparisonText ? (
+                                <p>{reviewComparisonText}</p>
+                            ) : (
+                                <p>Loading user review comparison...</p>
+                            )}
                         </section>
+
+
 
                         {/* Technical Comparison Table */}
                         <section className="fin-technical-comparison">

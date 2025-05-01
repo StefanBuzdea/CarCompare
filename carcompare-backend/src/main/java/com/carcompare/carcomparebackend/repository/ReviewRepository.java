@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface ReviewRepository extends JpaRepository<Review, Integer> {
     List<Review> findByCarId(int carId);
+    List<Review> findTop5ByCarIdOrderByUpvotesDesc(int carId);
+
 }

@@ -8,8 +8,8 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/reviews")
@@ -159,6 +159,76 @@ public class ReviewController {
         }
         return "Unauthorized";
     }
+
+    @GetMapping("/review-insights/{carId}")
+    public Map<String, Object> getReviewInsights(@PathVariable int carId) {
+        List<Review> topReviews = reviewRepository.findTop5ByCarIdOrderByUpvotesDesc(carId);
+        if (topReviews.isEmpty()) {
+            return Map.of("status", "error", "message", "Insufficient reviews");
+        }
+
+        List<String> extractedKeywords = new ArrayList<>();
+
+        for (Review review : topReviews) {
+            extractedKeywords.addAll(extractImportantPhrases(review.getReview()));
+        }
+
+        return Map.of(
+                "status", "ok",
+                "carId", carId,
+                "keywords", extractedKeywords
+        );
+    }
+
+    // Helper simplu
+    private List<String> extractImportantPhrases(String text) {
+        String[] stopwords = {
+                "the", "and", "with", "for", "but", "are", "this", "that", "have", "has", "had",
+                "from", "very", "just", "more", "also", "all", "you", "was", "than", "its",
+                "it's", "a", "an", "of", "in", "on", "at", "to", "by", "is", "it", "be", "as"
+        };
+
+        Set<String> stopSet = new HashSet<>(Arrays.asList(stopwords));
+        List<String> result = new ArrayList<>();
+
+        String[] words = text.split("\\W+"); // split by non-word
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i].toLowerCase();
+
+            if (word.equals("not")) {
+                // Căutăm următorul cuvânt valoros în următoarele 1-3 poziții
+                for (int j = 1; j <= 3 && i + j < words.length; j++) {
+                    String next = words[i + j].toLowerCase();
+                    if (next.length() > 3 && !stopSet.contains(next)) {
+                        result.add("not " + next);
+                        break;
+                    }
+                }
+                continue; // am procesat negarea
+            }
+
+            if (word.length() > 3 && !stopSet.contains(word)) {
+                result.add(word);
+            }
+
+            if (i < words.length - 1) {
+                String nextWord = words[i + 1].toLowerCase();
+                if (!stopSet.contains(word) && !stopSet.contains(nextWord)) {
+                    result.add(word + " " + nextWord);
+                }
+            }
+        }
+
+        Map<String, Long> freq = result.stream()
+                .collect(Collectors.groupingBy(w -> w, Collectors.counting()));
+
+        return freq.entrySet().stream()
+                .sorted((e1, e2) -> Long.compare(e2.getValue(), e1.getValue()))
+                .map(Map.Entry::getKey)
+                .limit(10)
+                .collect(Collectors.toList());
+    }
+
 
 
 
