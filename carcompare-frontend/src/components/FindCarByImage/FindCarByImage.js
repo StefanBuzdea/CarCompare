@@ -4,83 +4,113 @@ import './FindCarByImage.css';
 import logoCarCompare from '../../images/logoCarCompare.jpg';
 
 const FindCarByImage = () => {
-
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState("");
-
+  const [searchQuery, setSearchQuery] = useState('');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [carData, setCarData] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState(null);
+
+  const fileInputRef = useRef(null);
+  const resultsSectionRef = useRef(null);
+
+  useEffect(() => {
+    fetch('http://localhost:8081/api/users/me', {
+      credentials: 'include',
+    })
+      .then((res) => res.text())
+      .then((text) => setIsLoggedIn(text.startsWith('Logged in as:')))
+      .catch((err) => console.error('Session check error:', err));
+  }, []);
 
   const handleSearch = (e) => {
-    if (e.key === "Enter" && searchQuery.trim() !== "") {
+    if (e.key === 'Enter' && searchQuery.trim() !== '') {
       navigate(`/searchcars?query=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
-  const [imageSelected, setImageSelected] = useState(false);
-  const [carData, setCarData] = useState(null);
-
-  // Referință pentru a face scroll la secțiunea de rezultate
-  const resultsSectionRef = useRef(null);
-
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setImageSelected(true);
-      setCarData(null); // Resetează carData pentru o nouă încărcare
+      setPreviewUrl(URL.createObjectURL(file));
+      setCarData(null);
     }
   };
 
-  const handleFindCar = () => {
-    // Simulare de API pentru carData
-    setCarData({
-      make: 'AC',
-      model: 'AC 428 Convertible',
-      year: '1966',
-      imageUrl: 'https://s1.cdn.autoevolution.com/images/gallery/ac-428-convertible-1966-7054_1.jpg',
-      specs: '7.0L V8, 350 HP, Rear Wheel Drive',
-    });
-  };
+  const handleFindCar = async () => {
+    const file = fileInputRef.current?.files[0];
+    if (!file) return;
 
-  // Scroll după ce carData este setat
-  useEffect(() => {
-    if (carData && resultsSectionRef.current) {
-      // Derulează secțiunea în partea de sus
-      resultsSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const formData = new FormData();
+    formData.append('image', file);
 
-      // Așteaptă puțin pentru ca derularea să se finalizeze, apoi aplică un offset
-      setTimeout(() => {
-        window.scrollBy(0, 0); // Ajustează -50 pentru a face ca imaginea să aibă un mic spațiu deasupra
-      }, 300); // Timeout pentru a permite finalizarea derulării
+    setIsLoading(true);
+    setCarData(null);
 
-      // După ce s-a efectuat scroll-ul și datele au fost afișate, resetează butonul
-      setTimeout(() => {
-        setImageSelected(false); // Reîntoarce butonul la starea inițială "Upload Image"
-      }, 600); // Delay pentru a asigura că scroll-ul s-a încheiat înainte de a reseta butonul
+    try {
+      const response = await fetch('http://localhost:8081/api/image/identify', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.found && data.matches.length > 0) {
+        const car = data.matches[0];
+        setCarData({
+          make: car.brand,
+          model: car.model,
+          year: car.productionYears,
+          imageUrl: car.imageUrls?.split(/,\s*/)[0],
+          specs: car.engineSpecsTitle + ', ' + car.power + ', ' + car.driveType,
+        });
+      } else {
+        const guess = data.ai_guess || '';
+        const brandMatch = guess.match(/Brand:\s*(.*?)(?:,|$)/i);
+        const modelMatch = guess.match(/Model:\s*(.*?)(?:,|$)/i);
+        const yearMatch = guess.match(/Year(?: range)?:\s*(.*?)(?:,|$)/i);
+
+        setCarData({
+          make: brandMatch ? brandMatch[1].trim() : 'Unknown',
+          model: modelMatch ? modelMatch[1].trim() : 'Unknown',
+          year: yearMatch ? yearMatch[1].trim() : 'N/A',
+          imageUrl: null,
+          specs: 'No matching car found in database.',
+        });
+
+      }
+    } catch (err) {
+      console.error('Error:', err);
+      setCarData({
+        make: 'Error',
+        model: 'Something went wrong',
+        year: 'N/A',
+        imageUrl: null,
+        specs: 'Please try again later.',
+      });
+    } finally {
+      setIsLoading(false);
     }
-
-    fetch("http://localhost:8081/api/users/me", {
-      credentials: "include"
-    })
-      .then(res => res.text())
-      .then(text => {
-        setIsLoggedIn(text.startsWith("Logged in as:"));
-      })
-      .catch(err => console.error("Session check error:", err));
-  }, [carData]);
+  };
 
   const handleLogout = () => {
-    fetch("http://localhost:8081/api/users/logout", {
-      method: "POST",
-      credentials: "include"
+    fetch('http://localhost:8081/api/users/logout', {
+      method: 'POST',
+      credentials: 'include',
     }).then(() => {
       setIsLoggedIn(false);
       window.location.reload();
     });
   };
 
+  useEffect(() => {
+    if (carData && resultsSectionRef.current) {
+      resultsSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [carData]);
+
   return (
     <div className="findcarbyimage">
-      {/* Header */}
       <header className="header">
         <div className="logo">
           <a href="/">
@@ -99,37 +129,50 @@ const FindCarByImage = () => {
         </div>
         <div className="auth-buttons">
           {isLoggedIn ? (
-            <button className="auth-btn" onClick={handleLogout}>Logout</button>
+            <button className="auth-btn" onClick={handleLogout}>
+              Logout
+            </button>
           ) : (
             <>
-              <button className="auth-btn" onClick={() => window.location.href = '/login'}>Login</button>
-              <button className="auth-btn" onClick={() => window.location.href = '/signup'}>Sign Up</button>
+              <button className="auth-btn" onClick={() => navigate('/login')}>Login</button>
+              <button className="auth-btn" onClick={() => navigate('/signup')}>Sign Up</button>
             </>
           )}
         </div>
       </header>
 
-      {/* Main content */}
       <div className="fc-main-content">
         <h1 className="fc-title">Identify Any Vehicle</h1>
-        <p className="fc-description">Upload an image of any vehicle, and CarCompare will instantly recognize the make, model, year, and more.</p>
+        <p className="fc-description">Upload an image and we'll tell you what car it is.</p>
 
-        {/* Image upload and button */}
         <div className="fc-upload-container">
-          {!imageSelected ? (
-            <div>
-              <label htmlFor="file-upload" className="fc-upload-btn">Upload Image</label>
-              <input type="file" id="file-upload" accept="image/*" onChange={handleImageUpload} style={{ display: 'none' }} />
-            </div>
-          ) : (
+          <label htmlFor="file-upload" className="fc-upload-btn">Choose Image</label>
+          <input
+            type="file"
+            id="file-upload"
+            accept="image/*"
+            ref={fileInputRef}
+            onChange={handleImageUpload}
+            style={{ display: 'none' }}
+          />
+          {previewUrl && <img src={previewUrl} alt="preview" className="fc-preview" />}
+          {previewUrl && (
             <button className="fc-find-btn" onClick={handleFindCar}>Find</button>
           )}
         </div>
 
-        {/* Results section */}
-        {carData && (
+        {isLoading && (
+          <div className="fc-loading">
+            <div className="fc-spinner" />
+            <p>Identifying vehicle...</p>
+          </div>
+        )}
+
+        {carData && !isLoading && (
           <div className="fc-car-results" ref={resultsSectionRef}>
-            <img src={carData.imageUrl} alt={carData.model} className="fc-car-image" />
+            {carData.imageUrl && (
+              <img src={carData.imageUrl} alt={carData.model} className="fc-car-image" />
+            )}
             <div className="fc-car-info">
               <p><strong>Make:</strong> {carData.make}</p>
               <p><strong>Model:</strong> {carData.model}</p>
@@ -140,7 +183,6 @@ const FindCarByImage = () => {
         )}
       </div>
 
-      {/* Empty section */}
       <div className="fc-empty-section" />
     </div>
   );
