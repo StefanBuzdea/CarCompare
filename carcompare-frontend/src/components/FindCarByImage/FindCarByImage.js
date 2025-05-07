@@ -145,26 +145,33 @@ const FindCarByImage = () => {
         <h1 className="fc-title">Identify Any Vehicle</h1>
         <p className="fc-description">Upload an image and we'll tell you what car it is.</p>
 
-        <div className="fc-upload-container">
-          <label htmlFor="file-upload" className="fc-upload-btn">Choose Image</label>
-          <input
-            type="file"
-            id="file-upload"
-            accept="image/*"
-            ref={fileInputRef}
-            onChange={handleImageUpload}
-            style={{ display: 'none' }}
-          />
-          {previewUrl && <img src={previewUrl} alt="preview" className="fc-preview" />}
+        <div className="fc-upload-wrapper">
           {previewUrl && (
-            <button className="fc-find-btn" onClick={handleFindCar}>Find</button>
+            <div className="fc-preview-box">
+              <img src={previewUrl} alt="preview" />
+            </div>
           )}
+
+          <div className="fc-upload-container">
+            <label htmlFor="file-upload" className="fc-upload-btn">Choose Image</label>
+            <input
+              type="file"
+              id="file-upload"
+              accept="image/*"
+              ref={fileInputRef}
+              onChange={handleImageUpload}
+              style={{ display: 'none' }}
+            />
+            {previewUrl && (
+              <button className="fc-find-btn" onClick={handleFindCar}>Find</button>
+            )}
+          </div>
         </div>
+
 
         {isLoading && (
           <div className="fc-loading">
             <div className="fc-spinner" />
-            <p>Identifying vehicle...</p>
           </div>
         )}
 
