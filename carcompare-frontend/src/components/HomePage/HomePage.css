@@ -28,8 +28,8 @@ body {
 }
 
 .logo-image {
-    width: 6vw;
-    margin-left: 1vw;
+    width: 4vw;
+    margin-left: 1.2vw;
     height: auto;
     object-fit: contain;
     display: block;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './ForgotPassword.css';
 import { Link, useNavigate } from 'react-router-dom';
-import logoCarCompare from '../../images/logoCarCompare.jpg';
+import logoCarCompare from '../../images/logoCarCompare.png';
 
 const ForgotPassword = () => {
     const [email, setEmail] = useState("");

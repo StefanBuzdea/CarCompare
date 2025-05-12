@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FindCarByImage.css';
-import logoCarCompare from '../../images/logoCarCompare.jpg';
+import logoCarCompare from '../../images/logoCarCompare.png';
 
 const FindCarByImage = () => {
   const navigate = useNavigate();

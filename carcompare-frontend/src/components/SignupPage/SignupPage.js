@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './SignupPage.css';
 import { Link } from 'react-router-dom';
-import logoCarCompare from '../../images/logoCarCompare.jpg';
+import logoCarCompare from '../../images/logoCarCompare.png';
 
 const SignUpPage = () => {
 

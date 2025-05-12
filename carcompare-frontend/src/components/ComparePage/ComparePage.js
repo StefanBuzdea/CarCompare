@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 import './ComparePage.css';
-import logoCarCompare from '../../images/logoCarCompare.jpg';
+import logoCarCompare from '../../images/logoCarCompare.png';
 
 const ComparePage = () => {
     const navigate = useNavigate();

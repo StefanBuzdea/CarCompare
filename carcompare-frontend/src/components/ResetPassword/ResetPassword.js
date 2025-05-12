@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './ResetPassword.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import logoCarCompare from '../../images/logoCarCompare.jpg';
+import logoCarCompare from '../../images/logoCarCompare.png';
 
 const ResetPassword = () => {
     const [newPass, setNewPass] = useState("");
