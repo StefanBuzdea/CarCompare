@@ -179,15 +179,74 @@ const FinishedCompare = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Engine</td><td>{cars[0].engineSpecsTitle}</td><td>{cars[1].engineSpecsTitle}</td></tr>
-                                    <tr><td>Horsepower</td><td>{cars[0].power}</td><td>{cars[1].power}</td></tr>
-                                    <tr><td>Torque</td><td>{cars[0].torque}</td><td>{cars[1].torque}</td></tr>
-                                    <tr><td>Drive Type</td><td>{cars[0].driveType}</td><td>{cars[1].driveType}</td></tr>
-                                    <tr><td>Gearbox</td><td>{cars[0].gearbox}</td><td>{cars[1].gearbox}</td></tr>
-                                    <tr><td>Fuel</td><td>{cars[0].fuel}</td><td>{cars[1].fuel}</td></tr>
-                                    <tr><td>Top Speed</td><td>{cars[0].topSpeed}</td><td>{cars[1].topSpeed}</td></tr>
-                                    <tr><td>Weight</td><td>{cars[0].unladenWeight}</td><td>{cars[1].unladenWeight}</td></tr>
+                                    {[
+                                        { label: "Engine", field: "engineSpecsTitle" },
+                                        { label: "Horsepower", field: "power", higherIsBetter: true },
+                                        { label: "Torque", field: "torque", higherIsBetter: true },
+                                        { label: "Drive Type", field: "driveType" },
+                                        { label: "Gearbox", field: "gearbox" },
+                                        { label: "Fuel", field: "fuel" },
+                                        { label: "Top Speed", field: "topSpeed", higherIsBetter: true },
+                                        { label: "Weight", field: "unladenWeight", higherIsBetter: false },
+                                    ].map(({ label, field, higherIsBetter }) => {
+                                        const val1 = cars[0][field];
+                                        const val2 = cars[1][field];
+
+                                        const extractNumber = (text) => {
+                                            if (!text) return null;
+                                            const match = text.match(/[\d,.]+/);
+                                            return match ? parseFloat(match[0].replace(",", "")) : null;
+                                        };
+
+                                        const num1 = extractNumber(val1);
+                                        const num2 = extractNumber(val2);
+
+                                        let class1 = "", class2 = "";
+
+                                        if (num1 != null && num2 != null) {
+                                            if (higherIsBetter ?? true) {
+                                                if (num1 > num2) {
+                                                    class1 = "better-spec";
+                                                    class2 = "worse-spec";
+                                                } else if (num2 > num1) {
+                                                    class2 = "better-spec";
+                                                    class1 = "worse-spec";
+                                                } else {
+                                                    class1 = class2 = "equal-spec";
+                                                }
+                                            } else {
+                                                if (num1 < num2) {
+                                                    class1 = "better-spec";
+                                                    class2 = "worse-spec";
+                                                } else if (num2 < num1) {
+                                                    class2 = "better-spec";
+                                                    class1 = "worse-spec";
+                                                } else {
+                                                    class1 = class2 = "equal-spec";
+                                                }
+                                            }
+                                        } else if (!num1 && !num2 && val1 && val2) {
+                                            // ambele sunt text, dar nu comparabile – le considerăm egale
+                                            class1 = class2 = "equal-spec";
+                                        } else if (num1 == null && num2 != null) {
+                                            class2 = "better-spec";
+                                            if (val1) class1 = "worse-spec";
+                                        } else if (num2 == null && num1 != null) {
+                                            class1 = "better-spec";
+                                            if (val2) class2 = "worse-spec";
+                                        }
+
+                                        return (
+                                            <tr key={label}>
+                                                <td>{label}</td>
+                                                <td className={class1}>{val1 || "—"}</td>
+                                                <td className={class2}>{val2 || "—"}</td>
+                                            </tr>
+                                        );
+                                    })}
                                 </tbody>
+
+
                             </table>
                         </section>
 

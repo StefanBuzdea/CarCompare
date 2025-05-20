@@ -4,6 +4,21 @@
     align-items: center;
 }
 
+.better-spec {
+  color: #0c850c;
+}
+
+.worse-spec {
+  color: #c62828;
+  opacity: 0.75;
+}
+
+.equal-spec {
+  /* color: #f9a825; */
+  color: #005691;
+}
+
+
 /* Main Content */
 .fin-main {
     display: flex;
