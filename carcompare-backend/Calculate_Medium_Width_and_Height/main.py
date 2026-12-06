@@ -1,14 +1,15 @@
+import os
 import mysql.connector
 import requests
 from PIL import Image
 from io import BytesIO
 
-# Conectare la baza de date
+# Conectare la baza de date (parola se citeste din variabila de mediu DB_PASSWORD)
 conn = mysql.connector.connect(
     host='localhost',
     port=3306,
-    user='root',
-    password='***REMOVED***',
+    user=os.environ.get('DB_USERNAME', 'root'),
+    password=os.environ['DB_PASSWORD'],
     database='carcompare_db'
 )
 

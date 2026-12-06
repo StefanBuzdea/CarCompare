@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import mysql.connector
 from get_data_info import get_data_info
@@ -5,12 +6,12 @@ from get_data_info import get_data_info
 pathToCSV = 'data_full.csv'
 
 
-# connect to MySQL database
+# connect to MySQL database (password is read from the DB_PASSWORD environment variable)
 conn = mysql.connector.connect(
     host='localhost',
     port=3306,
-    user='root',
-    password='***REMOVED***',
+    user=os.environ.get('DB_USERNAME', 'root'),
+    password=os.environ['DB_PASSWORD'],
     database='carcompare_db'
 )
 

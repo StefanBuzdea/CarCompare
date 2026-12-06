@@ -22,7 +22,9 @@ coverage/
 
 # Environment (variabile secrete, chei API, etc.)
 .env
-.env.*  
+.env.*
+!.env.example
+application-local.properties
 
 # Fișiere / foldere sistem de operare
 .DS_Store
