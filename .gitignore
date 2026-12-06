@@ -1,5 +1,8 @@
 *.pyc
 *.pyd
+
+# Dataset (download it from Kaggle, see README)
+*.csv
 */venv
 /carcompare-backend/Calculate_Medium_Width_and_Height/venv
 /carcompare-backend/import_CSV_in_mySQL/venv

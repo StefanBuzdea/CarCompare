@@ -96,6 +96,8 @@ Every page adapts to phone, tablet and desktop screens.
 
 Car data and image URLs come from the Kaggle dataset **[Car Models 3778](https://www.kaggle.com/datasets/eimadevyni/car-model-variants-and-images-dataset)** by Eimantas Kulbe (`data_full.csv`).
 
+> The dataset is **not included** in this repository. All rights belong to its original authors. Download `data_full.csv` from Kaggle and place it in `carcompare-backend/import_CSV_in_mySQL/`.
+
 Data pipeline:
 - `carcompare-backend/import_CSV_in_mySQL/` — Python script that loads the CSV into the `Car` table;
 - `carcompareDB.sql` — table definitions, **duplicate removal**, and the users / reviews / votes / contact / reset-token tables, with sample reviews;
@@ -118,8 +120,7 @@ Car-Compare/
 │   └── .env.example                    # Template for local secrets
 ├── carcompare-frontend/                # React single-page app
 │   └── src/components/                 # One folder per page (.js + .css)
-├── carcompareDB.sql                    # Database schema + data cleaning
-└── data_full.csv                       # Kaggle dataset
+└── carcompareDB.sql                    # Database schema + data cleaning
 ```
 
 ## Getting started
@@ -135,7 +136,7 @@ Car-Compare/
 ```sql
 CREATE DATABASE carcompare_db;
 ```
-Run the `Car` table definition from `carcompareDB.sql`, import the dataset, then run the rest of the script (duplicate removal + the other tables):
+Run the `Car` table definition from `carcompareDB.sql`. Download `data_full.csv` from [Kaggle](https://www.kaggle.com/datasets/eimadevyni/car-model-variants-and-images-dataset) into `carcompare-backend/import_CSV_in_mySQL/` and import it. Then run the rest of the script (duplicate removal + the other tables):
 ```bash
 cd carcompare-backend/import_CSV_in_mySQL
 pip install pandas mysql-connector-python
